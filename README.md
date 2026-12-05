@@ -1,7 +1,9 @@
 # \[N/A pa yung Name] Clinic Website
 
-DCIT 24 Final Project (frontend: HTML, CSS, JavaScript). All names are camelCase.
+DCIT 24 Final Project (frontend: HTML, CSS, JavaScript). 
 
+All names are camelCase.
+Tapos yung sa pages folder hindi ko pa na CLEAN CODE yun front end team kayo na bahala gumawa.
 ## Folder structure
 
 ```
