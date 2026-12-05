@@ -1,0 +1,125 @@
+/* Home page */
+.hero {
+background: linear-gradient(120deg, var(--colorPrimaryDark), var(--colorPrimary));
+color: var(--colorWhite);
+padding: 4rem 0;
+overflow: hidden;
+}
+
+.heroGrid {
+display: grid;
+grid-template-columns: 1.2fr 1fr;
+gap: 2.5rem;
+align-items: center;
+}
+
+@keyframes heroSlideIn {
+from {
+    opacity: 0;
+    transform: translateX(-24px);
+}
+to {
+    opacity: 1;
+    transform: translateX(0);
+}
+}
+
+.hero h1 {
+font-size: 2.8rem;
+max-width: 16ch;
+margin-bottom: 1rem;
+animation: heroSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero p {
+max-width: 48ch;
+margin-bottom: 1.5rem;
+color: #d6efee;
+animation: heroSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.heroLinks {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+}
+
+.heroLinks .btnOutline {
+margin-left: 0;
+}
+
+.quickBook {
+display: grid;
+gap: 1rem;
+padding: 1.5rem;
+background: var(--colorWhite);
+color: var(--colorText);
+border-radius: 10px;
+box-shadow: var(--shadow);
+}
+
+.quickBook h2 {
+font-size: 1.3rem;
+color: var(--colorPrimary);
+}
+
+.segmented {
+display: grid;
+grid-template-columns: 1fr 1fr;
+overflow: hidden;
+border: 2px solid var(--colorBorder);
+border-radius: var(--radius);
+}
+
+.segmented label {
+position: relative;
+text-align: center;
+cursor: pointer;
+}
+
+.segmented input {
+position: absolute;
+inset: 0;
+opacity: 0;
+cursor: pointer;
+}
+
+.segmented span {
+display: block;
+padding: 0.6rem;
+font-weight: 700;
+transition: background 0.2s, color 0.2s;
+}
+
+.segmented input:checked + span {
+background: var(--colorPrimary);
+color: var(--colorWhite);
+}
+
+.segmented input:focus-visible + span {
+outline: 3px solid var(--colorAccent);
+outline-offset: -3px;
+}
+
+.quickSlot {
+color: var(--colorMuted);
+}
+
+@media (max-width: 1280px) {
+.heroGrid {
+    grid-template-columns: 1fr;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.hero h1,
+.hero p {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+}
