@@ -28,7 +28,7 @@ Each page loads `shared/base.css` + its own `name.css`, and ends with `<script t
 
 Module scripts do not load from `file://`, so do NOT double-click the HTML files.
 
-* Copy the folder into XAMPP's `htdocs` and open `http://localhost/clinicWebsite/`, or
+* Copy the folder into XAMPP's `htdocs` and open `http://localhost/projectName/index.html`, or
 * Use VS Code "Live Server" on `index.html`.
 
 ## Editing
