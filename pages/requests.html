@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Medical Certificate | [CLINIC NAME]</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="requests.css">
+  <!-- SVG FAVICON: uncomment when favicon.svg is ready
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  -->
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="pageHeader">
+    <div class="container">
+      <p class="breadcrumb">Home &rsaquo; Requests &rsaquo; Medical Certificate</p>
+      <h1>Request a medical certificate</h1>
+    </div>
+  </section>
+
+  <main class="formContainer">
+    <form class="form" action="#" method="post" data-leave-guard>
+      <p class="notice">New here? <a href="register.html"><strong>Register first</strong></a> so we can save your records. All fields are required unless marked optional.</p>
+
+      <fieldset>
+        <legend>Patient details</legend>
+      <div class="formRow">
+        <div class="field">
+          <label for="rqFirstName">First name</label>
+          <input type="text" id="rqFirstName" name="rqFirstName" required>
+          <small class="fieldError">First name is required.</small>
+        </div>
+        <div class="field">
+          <label for="rqLastName">Last name</label>
+          <input type="text" id="rqLastName" name="rqLastName" required>
+          <small class="fieldError">Last name is required.</small>
+        </div>
+      </div>
+      <div class="formRow">
+        <div class="field">
+          <label for="rqEmail">Email</label>
+          <input type="email" id="rqEmail" name="rqEmail" required>
+          <small class="fieldError">Email is required.</small>
+        </div>
+        <div class="field">
+          <label for="rqMobile">Mobile number</label>
+          <input type="tel" id="rqMobile" name="rqMobile" required pattern="09[0-9]{9}" title="Enter an 11-digit mobile number starting with 09">
+          <small class="fieldError">Mobile number is required.</small>
+        </div>
+      </div>
+        <div class="field">
+          <label for="rqPatientId">Patient ID <span class="optional">(optional)</span></label>
+          <input type="text" id="rqPatientId" name="rqPatientId">
+          <small class="fieldHint">Existing patients only</small>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Request details</legend>
+      <div class="formRow">
+        <div class="field">
+          <label for="rqType">Request</label>
+          <select id="rqType" name="rqType" required><option value="Medical Certificate" selected>Medical Certificate</option></select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+        <div class="field">
+          <label for="rqPurpose">Purpose</label>
+          <select id="rqPurpose" name="rqPurpose" required><option value="">Select</option><option value="Work">Work</option><option value="School">School</option><option value="Travel">Travel</option><option value="Insurance">Insurance</option><option value="Other">Other</option></select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+      </div>
+      <div class="formRow">
+        <div class="field">
+          <label for="rqVisitDate">Date of check-up</label>
+          <input type="date" id="rqVisitDate" name="rqVisitDate" required>
+          <small class="fieldError">Date of check-up is required.</small>
+        </div>
+        <div class="field">
+          <label for="rqDelivery">How to receive it</label>
+          <select id="rqDelivery" name="rqDelivery" required><option value="">Select</option><option value="Pick up at the clinic">Pick up at the clinic</option><option value="Send by email">Send by email</option></select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+      </div>
+        <div class="field">
+          <label for="rqNotes">Additional notes <span class="optional">(optional)</span></label>
+          <textarea id="rqNotes" name="rqNotes" rows="4" maxlength="300"></textarea>
+        </div>
+      </fieldset>
+
+      <p class="consent">By submitting, you consent to [CLINIC NAME] using your details to provide medical care, as set out in our Terms and Data Privacy Agreement.</p>
+
+      <div class="formActions">
+        <button class="btn btnPrimary" type="submit">Submit request</button>
+        <a href="../index.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script type="module" src="requests.js"></script>
+</body>
+</html>

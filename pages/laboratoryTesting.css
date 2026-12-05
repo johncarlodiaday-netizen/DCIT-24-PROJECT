@@ -1,0 +1,4 @@
+/* Laboratory Testing page: each service has its own accent colour */
+:root { --pageAccent: #0b6e74; }
+.card h3, .section h2 { color: var(--pageAccent); }
+.btnSmall:hover { background: var(--pageAccent); }

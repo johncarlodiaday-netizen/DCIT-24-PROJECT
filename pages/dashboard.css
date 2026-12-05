@@ -1,0 +1,2 @@
+.sidebar { position: sticky; top: calc(var(--navHeight) + 1rem); }
+.cardNumber { font-family: var(--fontHead); }

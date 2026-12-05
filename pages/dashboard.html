@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | [CLINIC NAME]</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <!-- SVG FAVICON:
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  -->
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <div class="container dashboard">
+    <aside class="sidebar">
+      <a href="dashboard.html" aria-current="page">Appointments</a>
+      <a href="#">Patients</a>
+      <a href="#">Doctors</a>
+      <a href="#">Profile</a>
+      <a href="login.html">Log out</a>
+    </aside>
+
+    <main class="dashboardMain">
+      <div class="dashboardTitle">
+        <h1>Dashboard</h1>
+        <a class="btn btnPrimary" href="appointment.html">+ Add appointment</a>
+      </div>
+
+      <section class="grid">
+        <article class="card"><p>Today</p><p class="cardNumber">0</p></article>
+        <article class="card"><p>Pending</p><p class="cardNumber">0</p></article>
+        <article class="card"><p>Patients</p><p class="cardNumber">0</p></article>
+      </section>
+
+      <!-- Search / Filter / Sort (method="get" so PHP can read the values later) -->
+      <form class="toolbar" action="dashboard.html" method="get">
+        <div class="field">
+          <label for="q">Search</label>
+          <input type="search" id="q" name="q" placeholder="Patient name">
+        </div>
+        <div class="field">
+          <label for="status">Filter by status</label>
+          <select id="status" name="status">
+            <option value="">All</option>
+            <option>Confirmed</option>
+            <option>Pending</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="dateAsc">Date (earliest)</option>
+            <option value="dateDesc">Date (latest)</option>
+            <option value="nameAsc">Name (A-Z)</option>
+          </select>
+        </div>
+        <button class="btn btnPrimary" type="submit">Apply</button>
+      </form>
+
+      <!-- Table: sample rows only. PHP/MySQL yung mag fill up nito. -->
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr><th>Patient</th><th>Service</th><th>Type</th><th>Doctor</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <!-- Rows will be filled in by the backend team. -->
+            <tr><td colspan="7" class="tableEmpty">Not filled out yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

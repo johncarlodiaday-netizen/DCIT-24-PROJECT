@@ -1,0 +1,188 @@
+<!-- wala pang info yung profile ng mga doctors dito pero gusto ko kung PWEDE BA ANO NALANG
+SA SVG PICTURE NALANG NATIN YUNG GAGAMITIN SINCE PROJECT LANG NAMAN ITO SALAMAT -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make an Appointment | [CLINIC NAME]</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="appointment.css">
+  <!-- SVG FAVICON:
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  -->
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="pageHeader">
+    <div class="container">
+      <p class="breadcrumb">Home &rsaquo; Appointments &rsaquo; Make an Appointment</p>
+      <h1>Make an appointment</h1>
+    </div>
+  </section>
+
+  <main class="formContainer">
+    <form class="form" action="#" method="post" data-leave-guard>
+      <p class="notice">New here? <a href="register.html"><strong>Register first</strong></a> so we can save your records. All fields are required unless marked optional.</p>
+
+      <fieldset>
+        <legend>Type of check-up</legend>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="consultType" value="Online" required>
+            <span class="choiceBox"><strong>Online check-up</strong><small>Consult with your doctor online, from wherever you are.</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="consultType" value="Face-to-face">
+            <span class="choiceBox"><strong>Face-to-face check-up</strong><small>Visit the clinic and see your doctor in person.</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="check">
+        <input type="checkbox" id="onBehalf" name="onBehalf">
+        <label for="onBehalf">I'm booking for a family member or someone else.</label>
+      </div>
+      <fieldset id="behalfFields" hidden disabled>
+        <legend>Your details (the person booking)</legend>
+        <div class="formRow">
+        <div class="field">
+          <label for="behalfName">Your full name</label>
+          <input type="text" id="behalfName" name="behalfName" required>
+          <small class="fieldError">Your full name is required.</small>
+        </div>
+        <div class="field">
+          <label for="behalfRelation">Relationship to the patient</label>
+          <select id="behalfRelation" name="behalfRelation" required><option value="">Select</option><option value="Parent">Parent</option><option value="Spouse / Partner">Spouse / Partner</option><option value="Child">Child</option><option value="Sibling">Sibling</option><option value="Guardian">Guardian</option><option value="Other">Other</option></select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+        </div>
+        <div class="formRow">
+        <div class="field">
+          <label for="behalfMobile">Your mobile number</label>
+          <input type="tel" id="behalfMobile" name="behalfMobile" required pattern="09[0-9]{9}" title="Enter an 11-digit mobile number starting with 09">
+          <small class="fieldError">Enter 11 digits starting with 09.</small>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Patient details</legend>
+      <div class="formRow">
+        <div class="field">
+          <label for="patientType">New or existing patient?</label>
+          <select id="patientType" name="patientType" required>
+            <option value="">Select</option>
+            <option value="New patient">New patient</option>
+            <option value="Existing patient">Existing patient</option>
+          </select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+        <div class="field">
+          <label for="patientId">Patient ID <span class="optional">(optional)</span></label>
+          <input type="text" id="patientId" name="patientId">
+          <small class="fieldHint">Existing patients only</small>
+        </div>
+      </div>
+
+      <div class="formRow">
+        <div class="field">
+          <label for="apFirstName">First name</label>
+          <input type="text" id="apFirstName" name="apFirstName" required>
+          <small class="fieldError">First name is required.</small>
+        </div>
+        <div class="field">
+          <label for="apLastName">Last name</label>
+          <input type="text" id="apLastName" name="apLastName" required>
+          <small class="fieldError">Last name is required.</small>
+        </div>
+      </div>
+
+      <div class="formRow">
+        <div class="field">
+          <label for="apEmail">Email</label>
+          <input type="email" id="apEmail" name="apEmail" required>
+          <small class="fieldError">Enter a valid email address.</small>
+        </div>
+        <div class="field">
+          <label for="apMobile">Mobile number</label>
+          <input type="tel" id="apMobile" name="apMobile" required pattern="09[0-9]{9}" title="Enter an 11-digit mobile number starting with 09">
+          <small class="fieldError">Enter 11 digits starting with 09.</small>
+        </div>
+      </div>
+
+      </fieldset>
+
+      <fieldset>
+        <legend>Appointment details</legend>
+      <div class="formRow">
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Select</option>
+            <option value="CT Scan">CT Scan</option>
+            <option value="X-ray">X-ray</option>
+            <option value="Laboratory Testing">Laboratory Testing</option>
+            <option value="Urinalysis">Urinalysis</option>
+          </select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+        <div class="field">
+          <label for="doctor">Preferred doctor <span class="optional">(optional)</span></label>
+          <select id="doctor" name="doctor">
+            <option value="">Select</option>
+            <option value="Any available doctor">Any available doctor</option>
+            <option value="Dr. Sample One, MD">Dr. Sample One, MD</option>
+            <option value="Dr. Sample Two, MD">Dr. Sample Two, MD</option>
+            <option value="Dr. Sample Three, MD">Dr. Sample Three, MD</option>
+            <option value="Dr. Sample Four, MD">Dr. Sample Four, MD</option>
+            <option value="Dr. Sample Five, MD">Dr. Sample Five, MD</option>
+            <option value="Sample Six, RMT">Sample Six, RMT</option>
+            <option value="Sample Seven, RRT">Sample Seven, RRT</option>
+            <option value="Sample Eight, RN">Sample Eight, RN</option>
+          </select>
+          <small class="fieldHint">Leave blank if you have no preferred doctor.</small>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+      </div>
+
+      <div class="formRow">
+        <div class="field">
+          <label for="apptDate">Preferred date</label>
+          <input type="date" id="apptDate" name="apptDate" required>
+          <small class="fieldHint">The earliest available date is selected by default.</small>
+          <small class="fieldError">Choose a date.</small>
+        </div>
+        <div class="field">
+          <label for="apptTime">Preferred time</label>
+          <select id="apptTime" name="apptTime" required>
+            <option value="">Select</option>
+            <option value="8:00 AM">8:00 AM</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="1:00 PM">1:00 PM</option>
+            <option value="3:00 PM">3:00 PM</option>
+          </select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+      </div>
+
+        <div class="field">
+          <label for="reason">Reason for visit <span class="optional">(optional)</span></label>
+          <textarea id="reason" name="reason" rows="4" maxlength="300"></textarea>
+        </div>
+      </fieldset>
+
+      <p class="consent">By submitting, you consent to [CLINIC NAME] <!-- NAME NG CLINIC GUYS -->using your details to provide medical care, as set out in our Terms and Data Privacy Agreement.</p>
+
+      <div class="formActions">
+        <button class="btn btnPrimary" type="submit">Book appointment</button>
+        <a href="../index.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script type="module" src="appointment.js"></script>
+</body>
+</html>

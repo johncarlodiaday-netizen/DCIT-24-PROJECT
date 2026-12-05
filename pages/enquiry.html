@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make an Enquiry | [CLINIC NAME]</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="enquiry.css">
+  <!-- SVG FAVICON:
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  -->
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="pageHeader">
+    <div class="container">
+      <p class="breadcrumb">Home &rsaquo; Make an Enquiry</p>
+      <h1>Make an enquiry</h1>
+      <p class="lead">Questions about a service or a doctor? Send us a message and our staff will respond.</p>
+    </div>
+  </section>
+
+  <main class="formContainer">
+    <form class="form" action="#" method="post" data-leave-guard>
+      <p class="notice">All fields are required unless marked optional.</p>
+
+      <fieldset>
+        <legend>Your details</legend>
+        <div class="formRow">
+        <div class="field">
+          <label for="enqFirstName">First name</label>
+          <input type="text" id="enqFirstName" name="enqFirstName" required>
+          <small class="fieldError">First name is required.</small>
+        </div>
+        <div class="field">
+          <label for="enqLastName">Last name</label>
+          <input type="text" id="enqLastName" name="enqLastName" required>
+          <small class="fieldError">Last name is required.</small>
+        </div>
+        </div>
+        <div class="formRow">
+        <div class="field">
+          <label for="enqEmail">Email</label>
+          <input type="email" id="enqEmail" name="enqEmail" required>
+          <small class="fieldError">Enter a valid email address.</small>
+        </div>
+        <div class="field">
+          <label for="enqMobile">Mobile number <span class="optional">(optional)</span></label>
+          <input type="tel" id="enqMobile" name="enqMobile" pattern="09[0-9]{9}" title="Enter an 11-digit mobile number starting with 09">
+          <small class="fieldHint">Example: 09123456789</small>
+          <small class="fieldError">Enter 11 digits starting with 09.</small>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your enquiry</legend>
+        <div class="formRow">
+        <div class="field">
+          <label for="enqAbout">Enquiry about</label>
+          <select id="enqAbout" name="enqAbout" required><option value="">Select</option><option value="CT Scan">CT Scan</option><option value="X-ray">X-ray</option><option value="Laboratory Testing">Laboratory Testing</option><option value="Urinalysis">Urinalysis</option><option value="Find a Doctor">Find a Doctor</option><option value="Appointments">Appointments</option><option value="Medical certificate">Medical certificate</option><option value="Other">Other</option></select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+        <div class="field">
+          <label for="enqDoctor">Doctor or professional <span class="optional">(optional)</span></label>
+          <select id="enqDoctor" name="enqDoctor"><option value="">Select</option><option value="Dr. Sample One, MD">Dr. Sample One, MD</option><option value="Dr. Sample Two, MD">Dr. Sample Two, MD</option><option value="Dr. Sample Three, MD">Dr. Sample Three, MD</option><option value="Dr. Sample Four, MD">Dr. Sample Four, MD</option><option value="Dr. Sample Five, MD">Dr. Sample Five, MD</option><option value="Sample Six, RMT">Sample Six, RMT</option><option value="Sample Seven, RRT">Sample Seven, RRT</option><option value="Sample Eight, RN">Sample Eight, RN</option></select>
+          <small class="fieldError">Please choose an option.</small>
+        </div>
+        </div>
+        <div class="field">
+          <label for="enqMessage">Message</label>
+          <textarea id="enqMessage" name="enqMessage" rows="5" maxlength="500" required></textarea>
+          <small class="fieldError">Please enter your message.</small>
+        </div>
+      </fieldset>
+
+      <p class="consent">By submitting, you consent to [CLINIC NAME] using your details to respond to your enquiry, as set out in our Terms and Data Privacy Agreement.</p>
+
+      <div class="formActions">
+        <button class="btn btnPrimary" type="submit">Send enquiry</button>
+        <a href="../index.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script type="module" src="enquiry.js"></script>
+</body>
+</html>

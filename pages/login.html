@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | [CLINIC NAME]</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="login.css">
+  <!-- SVG FAVICON:
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  -->
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="pageHeader">
+    <div class="container">
+      <p class="breadcrumb">Home &rsaquo; Log in</p>
+      <h1>Log in to your account</h1>
+    </div>
+  </section>
+
+  <main class="formContainer formContainerNarrow">
+    <form class="form" action="#" method="post" data-leave-guard>
+      <p class="notice noticeError" hidden>Incorrect username or password.</p>
+      <fieldset>
+        <legend>Account</legend>
+        <div class="field">
+          <label for="username">Username <span class="required">*</span></label>
+          <input type="text" id="username" name="username" required autocomplete="username">
+          <small class="fieldError">Username is required.</small>
+        </div>
+
+        <div class="field">
+          <label for="password">Password <span class="required">*</span></label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+          <small class="fieldError">Password is required.</small>
+        </div>
+
+      </fieldset>
+      <div class="formActions">
+        <button class="btn btnPrimary" type="submit">Log in</button>
+        <a href="register.html">Create an account</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

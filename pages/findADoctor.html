@@ -1,0 +1,297 @@
+<!--DITO NIYO PALA I EDIT LAHAT NG PROFILE INFO NG MGA DOCTORS AH PLEASE READ MUNA YUNG COMMENTS BAGO MAG PALIT PARA WALANG ABERYA
+SALAMAT!!-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a Doctor | [CLINIC NAME]</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="findADoctor.css">
+  <!-- SVG FAVICON:
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  -->
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="pageHeader">
+    <div class="container">
+      <p class="breadcrumb">Home &rsaquo; Find a Doctor</p>
+      <h1>Find a Doctor</h1>
+      <p class="lead">Search from more than 5 doctors and healthcare professionals at [CLINIC NAME].</p>
+    </div>
+  </section>
+
+  <section class="finderWrap">
+    <div class="container">
+      <form class="finder" id="finder" role="search">
+        <div class="field"><label for="fQ">Name or keyword</label><input type="search" id="fQ" placeholder="Name, specialty or service"></div>
+        <div class="field"><label for="fCat">I am looking for</label><select id="fCat"><option value="">All</option><option value="specialist">Specialists</option><option value="professional">Professionals</option></select></div>
+        <div class="field"><label for="fService">Service</label><select id="fService"><option value="">All services</option><option value="CT Scan">CT Scan</option><option value="X-ray">X-ray</option><option value="Laboratory Testing">Laboratory Testing</option><option value="Urinalysis">Urinalysis</option></select></div>
+        <button class="btn btnPrimary" type="submit">Search</button>
+        <button class="btn btnSecondary" type="reset">Reset</button>
+      </form>
+      <p class="finderCount" id="fCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container doctors">
+      <article class="profile" data-category="specialist" data-services="CT Scan|X-ray" data-text="dr. sample one, md radiologist specialist ct scan x-ray">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/dr-sample-one.webp" alt="Dr. Sample One, MD" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Dr. Sample One, MD</h2>
+            <p class="profileRole">Radiologist &middot; Specialist</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>CT Scan, X-ray</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Dr. Sample One, MD">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20One%2C%20MD&amp;service=CT%20Scan">CT Scan</a><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20One%2C%20MD&amp;service=X-ray">X-ray</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Dr.%20Sample%20One%2C%20MD">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Dr.%20Sample%20One%2C%20MD">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="specialist" data-services="CT Scan|X-ray" data-text="dr. sample two, md radiologist specialist ct scan x-ray">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/dr-sample-two.webp" alt="Dr. Sample Two, MD" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Dr. Sample Two, MD</h2>
+            <p class="profileRole">Radiologist &middot; Specialist</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>CT Scan, X-ray</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Dr. Sample Two, MD">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Two%2C%20MD&amp;service=CT%20Scan">CT Scan</a><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Two%2C%20MD&amp;service=X-ray">X-ray</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Dr.%20Sample%20Two%2C%20MD">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Dr.%20Sample%20Two%2C%20MD">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="specialist" data-services="Laboratory Testing|Urinalysis" data-text="dr. sample three, md pathologist specialist laboratory testing urinalysis">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/dr-sample-three.webp" alt="Dr. Sample Three, MD" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Dr. Sample Three, MD</h2>
+            <p class="profileRole">Pathologist &middot; Specialist</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>Laboratory Testing, Urinalysis</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Dr. Sample Three, MD">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Three%2C%20MD&amp;service=Laboratory%20Testing">Laboratory Testing</a><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Three%2C%20MD&amp;service=Urinalysis">Urinalysis</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Dr.%20Sample%20Three%2C%20MD">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Dr.%20Sample%20Three%2C%20MD">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="specialist" data-services="Laboratory Testing|Urinalysis" data-text="dr. sample four, md general physician specialist laboratory testing urinalysis">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/dr-sample-four.webp" alt="Dr. Sample Four, MD" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Dr. Sample Four, MD</h2>
+            <p class="profileRole">General Physician &middot; Specialist</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>Laboratory Testing, Urinalysis</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Dr. Sample Four, MD">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Four%2C%20MD&amp;service=Laboratory%20Testing">Laboratory Testing</a><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Four%2C%20MD&amp;service=Urinalysis">Urinalysis</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Dr.%20Sample%20Four%2C%20MD">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Dr.%20Sample%20Four%2C%20MD">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="specialist" data-services="Urinalysis" data-text="dr. sample five, md urologist specialist urinalysis">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/dr-sample-five.webp" alt="Dr. Sample Five, MD" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Dr. Sample Five, MD</h2>
+            <p class="profileRole">Urologist &middot; Specialist</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>Urinalysis</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Dr. Sample Five, MD">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Dr.%20Sample%20Five%2C%20MD&amp;service=Urinalysis">Urinalysis</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Dr.%20Sample%20Five%2C%20MD">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Dr.%20Sample%20Five%2C%20MD">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="professional" data-services="Laboratory Testing|Urinalysis" data-text="sample six, rmt medical technologist professional laboratory testing urinalysis">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/sample-six.webp" alt="Sample Six, RMT" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Sample Six, RMT</h2>
+            <p class="profileRole">Medical Technologist &middot; Professional</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>Laboratory Testing, Urinalysis</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Sample Six, RMT">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Sample%20Six%2C%20RMT&amp;service=Laboratory%20Testing">Laboratory Testing</a><a class="btn btnSmall" href="appointment.html?doctor=Sample%20Six%2C%20RMT&amp;service=Urinalysis">Urinalysis</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Sample%20Six%2C%20RMT">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Sample%20Six%2C%20RMT">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="professional" data-services="X-ray|CT Scan" data-text="sample seven, rrt radiologic technologist professional x-ray ct scan">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/sample-seven.webp" alt="Sample Seven, RRT" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Sample Seven, RRT</h2>
+            <p class="profileRole">Radiologic Technologist &middot; Professional</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>X-ray, CT Scan</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Sample Seven, RRT">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Sample%20Seven%2C%20RRT&amp;service=X-ray">X-ray</a><a class="btn btnSmall" href="appointment.html?doctor=Sample%20Seven%2C%20RRT&amp;service=CT%20Scan">CT Scan</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Sample%20Seven%2C%20RRT">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Sample%20Seven%2C%20RRT">Make an Enquiry</a>
+        </aside>
+      </article>
+
+      <article class="profile" data-category="professional" data-services="Laboratory Testing" data-text="sample eight, rn registered nurse professional laboratory testing">
+        <div class="profileMain">
+          <div class="profilePhoto">
+            <svg class="icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <!-- PHOTO:
+            <img src="../images/doctors/sample-eight.webp" alt="Sample Eight, RN" width="120" height="120">
+            -->
+          </div>
+          <div class="profileInfo">
+            <h2>Sample Eight, RN</h2>
+            <p class="profileRole">Registered Nurse &middot; Professional</p>
+            <dl class="profileDetails">
+              <dt>About</dt><dd>[Short professional summary]</dd>
+              <dt>Services</dt><dd>Laboratory Testing</dd>
+              <dt>Education</dt><dd>[School name], [Degree]</dd>
+              <dt>License</dt><dd>PRC License No. [000000]</dd>
+              <dt>Languages</dt><dd>English, Filipino</dd>
+              <dt>Schedule</dt><dd>Mon-Sat, 8:00 AM - 6:00 PM</dd>
+            </dl>
+          </div>
+        </div>
+
+        <aside class="profileBook" aria-label="Make an appointment with Sample Eight, RN">
+          <h3>Make an appointment</h3>
+          <p>Choose a service:</p>
+          <div class="profileServices"><a class="btn btnSmall" href="appointment.html?doctor=Sample%20Eight%2C%20RN&amp;service=Laboratory%20Testing">Laboratory Testing</a></div>
+          <a class="btn btnPrimary" href="appointment.html?doctor=Sample%20Eight%2C%20RN">Make an Appointment</a>
+          <a href="enquiry.html?doctor=Sample%20Eight%2C%20RN">Make an Enquiry</a>
+        </aside>
+      </article>
+      
+      <p class="notice" id="fEmpty" hidden>No doctors or professionals match your search. Try a different keyword.</p>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script type="module" src="findADoctor.js"></script>
+</body>
+</html>

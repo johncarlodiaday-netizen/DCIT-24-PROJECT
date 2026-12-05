@@ -1,0 +1,2 @@
+.profile { transition: border-color 0.2s; }
+.profile:hover { border-color: var(--colorAccent); }
