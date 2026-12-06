@@ -18,6 +18,7 @@ clinicWebsite/
 │   ├── base.css          colours, type, navbar, buttons, cards, forms, footer
 │   ├── siteData.js       menu, services, clinic details, search list (edit content here)
 │   ├── layout.js         builds the top bar, navbar and footer on every page
+│   ├── formHelpers       Dagdag na gamit ng forms (kasama ng formTools.js)
 │   └── formTools.js      prefill from links, "leave this form?" dialog, show/hide password
 └── images/               logo, favicon, doctors/ (add later)
 ```
