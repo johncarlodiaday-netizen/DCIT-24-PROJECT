@@ -1,6 +1,4 @@
 // Dashboard: counts, search, filter at sort ng appointments table.
-//
-// Dalawang paraan para magkalaman yung table:
 //   1. Fill the `appointments` list below (client-side lang, para sa demo).
 //   2. Render the <tr> rows from PHP. If the table already has real rows, this file leaves them
 //      as they are and only does the counts, search, filter and sort on them.
