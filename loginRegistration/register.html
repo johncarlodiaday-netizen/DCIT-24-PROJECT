@@ -21,7 +21,8 @@
   </section>
 
   <main class="formContainer">
-    <form class="form" action="#" method="post" data-leave-guard>
+    <form class="form" action="#" method="post" id="registrationForm" novalidate>
+
       <p class="notice">All fields are required unless marked optional. Already registered? <a href="login.html"><strong>Log in</strong></a>.</p>
 
       <fieldset>
@@ -82,8 +83,22 @@
         <legend>Identity verification</legend>
         <div class="formRow">
         <div class="field">
+          
           <label for="idType">Valid ID</label>
-          <select id="idType" name="idType" required><option value="">Select</option><option value="PhilSys National ID">PhilSys National ID</option><option value="UMID">UMID</option><option value="Driver's License">Driver's License</option><option value="Passport">Passport</option><option value="PhilHealth ID">PhilHealth ID</option><option value="Postal ID">Postal ID</option><option value="PRC ID">PRC ID</option><option value="Voter's ID">Voter's ID</option></select>
+          <select id="idType" name="idType" required>
+
+              <option value="">Select</option>
+              <option value="PhilSys National ID">PhilSys National ID</option>
+              <option value="UMID">UMID</option>
+              <option value="Driver's License">Driver's License</option>
+              <option value="Passport">Passport</option>
+              <option value="PhilHealth ID">PhilHealth ID</option>
+              <option value="Postal ID">Postal ID</option>
+              <option value="PRC ID">PRC ID</option>
+              <option value="Voter's ID">Voter's ID</option>
+          
+          </select>
+
           <small class="fieldError">Please choose an option.</small>
         </div>
 

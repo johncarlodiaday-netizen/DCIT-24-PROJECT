@@ -55,8 +55,8 @@ function renderHeader(current) {
             <span aria-hidden="true">|</span>
             <button type="button" data-lang="tl">Tagalog</button>
           </li>
-          <li><a href="${link("pages/login.html")}">Log in</a></li>
-          <li><a href="${link("pages/register.html")}">Register</a></li>
+          <li><a href="${link("loginRegistration/login.html")}">Log in</a></li>
+          <li><a href="${link("loginRegistration/register.html")}">Register</a></li>
         </ul>
       </div>
     </div>

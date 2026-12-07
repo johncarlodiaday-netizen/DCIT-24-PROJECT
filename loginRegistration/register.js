@@ -47,3 +47,12 @@ mountLayout("register");
 initBirthDateLimit();
 initTermsDialog();
 initForm();
+const form = document.getElementById('registrationForm');
+
+form.addEventListener('submit', (e)=>{
+e.preventDefault();
+
+const data = Object.fromEntries(new FormData(form));
+console.log(data);
+    
+})
