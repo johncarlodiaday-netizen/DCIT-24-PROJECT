@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 /* Home page */
 .hero {
     background: linear-gradient(120deg, var(--colorPrimaryDark), var(--colorPrimary));
@@ -122,4 +123,14 @@
         opacity: 1;
         transform: none;
     }
+=======
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100%;
+    width: 100wh;    
+>>>>>>> Stashed changes
 }
