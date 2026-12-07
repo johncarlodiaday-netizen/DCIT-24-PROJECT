@@ -1,5 +1,4 @@
 <?php
-// 1. Read the incoming JSON from JavaScript
 $rawData = file_get_contents("php://input");
 $data = json_decode($rawData, true);
 
@@ -8,10 +7,8 @@ $response = [
     'message' => "REGISTEREED SUCCEFULLY",
     'data' => $data
 ];
+$databaseAccess = new Database();
 
-if($data){
-    header("Content-Type: application/json");
-    json_encode($response);
-}
+$conn = new mysqli($databaseAccess->getURL(),$databaseAccess->getUSERNAME(),$databaseAccess->getPASSWORD(),$databaseAccess->getDATABASENAME());
 
 ?>

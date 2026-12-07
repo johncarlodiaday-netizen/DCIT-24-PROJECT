@@ -2,19 +2,25 @@
 import { mountLayout } from "../shared/layout.js";
 import { initForm } from "../shared/formTools.js";
 import { initMobileInputs, setCustomError, toDateInputValue } from "../shared/formHelpers.js";
+import registrationLoginFetcher from "./registrationLoginFetcher.js";
 
 mountLayout("register");
-initTermsDialog();
+
 initForm();
 const form = document.getElementById('registrationForm');
 
 // PAG CLINICK YUNG SUBMIT SA REGISTRATION ETO NAG HAHANDLE DON
-form.addEventListener('submit', (e)=>{
+form.addEventListener('submit', async(e)=>{
 e.preventDefault();
 
+try{
 const data = Object.fromEntries(new FormData(form));
+const response = await registrationLoginFetcher.registrationAuthentication(data);;
 console.log(data);
-                                                                
+console.log(response);
+}catch(error){
+ console.log(error.message);
+}                                                                
 })                                                              
 //______________________________________________________________
 
