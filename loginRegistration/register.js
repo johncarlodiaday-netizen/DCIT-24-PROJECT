@@ -1,49 +1,10 @@
+// Patient registration: terms dialog (kailangan muna basahin), password match, birth date limit.
 import { mountLayout } from "../shared/layout.js";
 import { initForm } from "../shared/formTools.js";
-
-function initBirthDateLimit() {
-const birthDate = document.getElementById("birthDate");
-if (!birthDate) return;
-birthDate.max = new Date().toLocaleDateString("en-CA");
-}
-
-function initTermsDialog() {
-  // Terms and Data Privacy Agreement:
-  // the user clicks "I agree".
-const dialog = document.getElementById("termsDialog");
-const terms = document.getElementById("terms");
-const agreeBtn = document.getElementById("termsAgree");
-const declineBtn = document.getElementById("termsDecline");
-
-if (!dialog || !terms) return;
-
-document
-    .querySelectorAll("[data-open-terms]")
-    .forEach((btn) => btn.addEventListener("click", () => dialog.showModal()));
-
-terms.addEventListener("click", (e) => {
-    if (terms.checked) {
-    e.preventDefault();
-    dialog.showModal();
-    }
-});
-
-agreeBtn?.addEventListener("click", () => {
-    terms.checked = true;
-    dialog.close();
-});
-
-declineBtn?.addEventListener("click", () => {
-    terms.checked = false;
-    dialog.close();
-});
-
-dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
-});
-}
+import { initMobileInputs, setCustomError, toDateInputValue } from "../shared/formHelpers.js";
 
 mountLayout("register");
+<<<<<<< HEAD:loginRegistration/register.js
 initBirthDateLimit();
 initTermsDialog();
 initForm();
@@ -56,3 +17,96 @@ const data = Object.fromEntries(new FormData(form));
 console.log(data);
     
 })
+=======
+initForm();
+initMobileInputs();
+
+// ---- Date of birth: not in the future ----
+const birthDate = document.getElementById("birthDate");
+if (birthDate) {
+  birthDate.min = "1900-01-01";
+  birthDate.max = toDateInputValue(new Date());
+}
+
+// ---- ZIP code: 4 digits only ----
+const zip = document.getElementById("zip");
+zip?.addEventListener("input", () => {
+  zip.value = zip.value.replace(/\D/g, "").slice(0, 4);
+});
+
+// ---- Confirm password must match ----
+const password = document.getElementById("regPassword");
+const confirmPassword = document.getElementById("confirmPassword");
+
+function checkPasswordMatch() {
+  const mismatch = confirmPassword.value !== "" && confirmPassword.value !== password.value;
+  setCustomError(confirmPassword, mismatch ? "Passwords do not match." : "");
+}
+
+if (password && confirmPassword) {
+  password.addEventListener("input", checkPasswordMatch);
+  confirmPassword.addEventListener("input", checkPasswordMatch);
+}
+
+// ---- Terms dialog: the checkbox can only be ticked after the agreement is read to the end ----
+const terms = document.getElementById("terms");
+const dialog = document.getElementById("termsDialog");
+
+if (terms && dialog) {
+  const body = dialog.querySelector(".dialogBody");
+  const agreeButton = document.getElementById("termsAgree");
+  const declineButton = document.getElementById("termsDecline");
+  const hint = Object.assign(document.createElement("p"), {
+    textContent: "Please scroll to the end of the agreement to enable “I agree”.",
+    className: "fieldHint",
+  });
+  body.prepend(hint);
+
+  let hasAgreed = false;
+
+  const reachedEnd = () => body.scrollTop + body.clientHeight >= body.scrollHeight - 4;
+
+  const updateAgreeButton = () => {
+    const ready = hasAgreed || reachedEnd();
+    agreeButton.disabled = !ready;
+    agreeButton.title = ready ? "" : "Scroll to the end of the agreement first";
+    hint.hidden = ready;
+  };
+
+  const openDialog = () => {
+    dialog.showModal();
+    updateAgreeButton();
+  };
+
+  const markChanged = () => terms.dispatchEvent(new Event("input", { bubbles: true }));
+
+  body.addEventListener("scroll", updateAgreeButton);
+
+  // Ticking the box opens the agreement first. Unticking is always allowed.
+  terms.addEventListener("click", (e) => {
+    if (terms.checked && !hasAgreed) {
+      e.preventDefault();
+      openDialog();
+    }
+  });
+
+  document.querySelectorAll("[data-open-terms]").forEach((button) => {
+    button.addEventListener("click", openDialog);
+  });
+
+  agreeButton.addEventListener("click", () => {
+    hasAgreed = true;
+    terms.checked = true;
+    dialog.close();
+    markChanged();
+    terms.focus();
+  });
+
+  declineButton.addEventListener("click", () => {
+    hasAgreed = false;
+    terms.checked = false;
+    dialog.close();
+    markChanged();
+  });
+}
+>>>>>>> 3ea3e2ab2eff6792b6346b72ab10bbad6bfb7cd8:pages/register.js

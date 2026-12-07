@@ -1,42 +1,53 @@
+// Make an Appointment: default date, "booking for someone else" fields, prefill mula sa links.
 import { mountLayout } from "../shared/layout.js";
 import { initForm } from "../shared/formTools.js";
-
-function getNextOpenDate() {
-  const date = new Date();
-  // Earliest date = next day, skip yung linggo since day off nila yun.
-  do {
-    date.setDate(date.getDate() + 1);
-  } while (date.getDay() === 0);
-  return date;
-}
-
-function initOnBehalfToggle() {
-  const onBehalf = document.getElementById("onBehalf");
-  const behalfFields = document.getElementById("behalfFields");
-  if (!onBehalf || !behalfFields) return;
-
-  onBehalf.addEventListener("change", () => {
-    const isChecked = onBehalf.checked;
-    behalfFields.hidden = !isChecked;
-    behalfFields.disabled = !isChecked;
-  });
-}
-
-function initAppointmentDate() {
-  const apptDate = document.getElementById("apptDate");
-  if (!apptDate) return;
-
-  const minDate = getNextOpenDate().toLocaleDateString("en-CA");
-  apptDate.min = minDate;
-  apptDate.value = minDate;
-
-  apptDate.addEventListener("input", () => {
-    const isSunday = new Date(`${apptDate.value}T00:00`).getDay() === 0;
-    apptDate.setCustomValidity(isSunday ? "The clinic is closed on Sundays." : "");
-  });
-}
+import {
+  initMobileInputs,
+  initCharCounters,
+  setCustomError,
+  getEarliestBookingDate,
+  toDateInputValue,
+} from "../shared/formHelpers.js";
 
 mountLayout("appointment");
-initOnBehalfToggle();
-initAppointmentDate();
-initForm();
+
+// Preferred date: earliest is tomorrow (no Sunday), selected by default. Sundays are not allowed.
+function initDate() {
+  const input = document.getElementById("apptDate");
+  if (!input) return () => {};
+
+  const earliest = toDateInputValue(getEarliestBookingDate());
+  input.min = earliest;
+  if (!input.value) input.value = earliest;
+
+  const check = () => {
+    const isSunday = input.value !== "" && new Date(`${input.value}T00:00`).getDay() === 0;
+    setCustomError(input, isSunday ? "The clinic is closed on Sundays. Please choose another day." : "");
+  };
+
+  input.addEventListener("input", check);
+  return check;
+}
+
+// The "booking for someone else" box shows tsaka enables yung fields ng nag-book.
+// A disabled fieldset is skipped by validation and is not submitted.
+function initOnBehalf() {
+  const box = document.getElementById("onBehalf");
+  const fields = document.getElementById("behalfFields");
+  if (!box || !fields) return;
+
+  const sync = () => {
+    fields.hidden = !box.checked;
+    fields.disabled = !box.checked;
+  };
+
+  box.addEventListener("change", sync);
+  sync();
+}
+
+const checkDate = initDate();
+initForm(); // prefill from links (type, service, doctor, date, time), leave dialog, password toggle
+checkDate(); // a date that came from a link also has to pass the Sunday rule
+initOnBehalf();
+initMobileInputs();
+initCharCounters();
