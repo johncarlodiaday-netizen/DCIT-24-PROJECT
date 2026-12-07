@@ -15,7 +15,7 @@ export default class registrationLoginFetcher{
 
         if(!response.ok){
             console.error("Backend validation error details:", data);
-            throw new Error(data.message || data.info || data.text || "Sign up failed");
+            throw new Error(data.status || data.message || data.text);
         }
 
         return data;
@@ -32,7 +32,7 @@ export default class registrationLoginFetcher{
         const data = await response.json();
         if(!data.ok){
             console.log("Backend Response:", data);
-            throw new Error(data.message|| data.info||data.text);
+            throw new Error(data.status|| data.message||data.text);
         }
 
         return data;

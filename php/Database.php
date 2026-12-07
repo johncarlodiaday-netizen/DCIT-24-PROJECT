@@ -6,8 +6,9 @@ class Database{
  
     public static function loginInput($input){
     
-    }
+    
 
+}
 }
 
 ?>

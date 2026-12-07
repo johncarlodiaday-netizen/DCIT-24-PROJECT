@@ -4,20 +4,20 @@ import { initForm } from "../shared/formTools.js";
 import { initMobileInputs, setCustomError, toDateInputValue } from "../shared/formHelpers.js";
 
 mountLayout("register");
-<<<<<<< HEAD:loginRegistration/register.js
-initBirthDateLimit();
 initTermsDialog();
 initForm();
 const form = document.getElementById('registrationForm');
 
+// PAG CLINICK YUNG SUBMIT SA REGISTRATION ETO NAG HAHANDLE DON
 form.addEventListener('submit', (e)=>{
 e.preventDefault();
 
 const data = Object.fromEntries(new FormData(form));
 console.log(data);
-    
-})
-=======
+                                                                
+})                                                              
+//______________________________________________________________
+
 initForm();
 initMobileInputs();
 
@@ -109,4 +109,3 @@ if (terms && dialog) {
     markChanged();
   });
 }
->>>>>>> 3ea3e2ab2eff6792b6346b72ab10bbad6bfb7cd8:pages/register.js
