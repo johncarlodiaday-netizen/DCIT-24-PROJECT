@@ -23,7 +23,7 @@ export default class registrationLoginFetcher{
     }
 
     static async registrationAuthentication(registrationInput){
-        const response =await fetch("RegistrationAndLoginPHP/authentication.php",{
+        const response =await fetch("RegistrationAndLoginPHP/databaseChecker.php",{
             method:"POST",
             headers:{"Content-type":"application/json"},
             body:JSON.stringify(registrationInput)
