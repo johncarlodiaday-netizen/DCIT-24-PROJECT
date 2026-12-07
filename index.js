@@ -1,6 +1,9 @@
 import { mountLayout } from "./shared/layout.js";
 import { services, checkups } from "./shared/siteData.js";
 
+
+
+
 const DEFAULT_TIME = "8:00 AM";
 
 const $ = (id) => document.getElementById(id);
