@@ -10,10 +10,6 @@ $response = [
     'status' => "Succeful",
     'message' => "REGISTEREED SUCCEFULLY"
     ];
-$databaseAccess = new Database();
-
-$conn = new mysqli($databaseAccess->getURL(),$databaseAccess->getUSERNAME(),$databaseAccess->getPASSWORD(),$databaseAccess->getDATABASENAME());
-
 try{
 
 
