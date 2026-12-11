@@ -20,14 +20,19 @@ class Database {
 
         return $this->conn;
     }
+public function accountExist(string $username,string $email,PDO $conn){
+ $sql ="Select username,email from account where username=:username or email=:email"; 
 
+ $pstmt = $conn->prepare($sql);
+ $pstmt->execute([
+'username'=> $username,
+'email'=>$email,
+ ]);
 
-public function registrationChecker(Account $a){
- $conn =$this->getConnection(); 
- $sql ="Select username,email from useraccount where username=:username or email=:email"; 
-
+ return (bool) $pstmt->fetch();
 
 }
+
 
 
 }

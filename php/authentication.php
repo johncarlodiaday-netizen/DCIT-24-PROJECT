@@ -1,8 +1,18 @@
 <?php
-class authentication{
+require_once __DIR__ .'/Database.php';
+class Authentication{
 
-public function registrationChecker(string $username,string $email){
-    $sql ="select name from patient where name=?";
+public function registrationAuthentication(Account $a): string{
+    $db = new Database();
+    $conn = $db->getConnection();
+    $registrationChecker = $db->accountExist($a->getUsername(),$a->getEmail(), $conn);
+    
+    if($registrationChecker){
+    return "Account already exist";
+    }
+    else{
+    return "Registration complete";
+    }
 
 }
 }
