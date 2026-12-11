@@ -23,7 +23,7 @@ class Database {
 
 
 public function registrationChecker(Account $a){
-$conn =$this->getConnection(); 
+ $conn =$this->getConnection(); 
  $sql ="Select username,email from useraccount where username=:username or email=:email"; 
 
 
