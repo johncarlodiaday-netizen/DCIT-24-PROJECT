@@ -33,6 +33,8 @@ public function accountExist(string $username,string $email,PDO $conn){
 
 }
 
+//GAWA KA NG NAG IINSERT NG ACCOUNT DUN SA FUCKING DATABASE YOU FUCK
+
 
 
 }
