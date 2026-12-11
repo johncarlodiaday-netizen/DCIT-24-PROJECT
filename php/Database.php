@@ -12,6 +12,7 @@ class Database {
             
             $this->conn = new PDO($dsn, $this->username, $this->password, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                // Return rows as associative arrays ['column' => 'value']
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
@@ -22,7 +23,8 @@ class Database {
 
 
 public function registrationChecker(Account $a){
- $sql ="Select username and email from useraccount "; 
+$conn =$this->getConnection(); 
+ $sql ="Select username,email from useraccount where username=:username or email=:email"; 
 
 
 }
