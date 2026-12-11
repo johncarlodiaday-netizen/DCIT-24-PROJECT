@@ -1,8 +1,9 @@
 <?php
-interface authentication{
+class authentication{
 
-public function registrationChecker();
-public function loginCheckerChecker();
+public function registrationChecker(){
+
+}
 }
 
 ?>
