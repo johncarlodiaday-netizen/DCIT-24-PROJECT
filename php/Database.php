@@ -1,9 +1,9 @@
 <?php
 class Database {
     private string $host = 'localhost';
-    private string $dbName = 'clinic_db';
-    private string $username = 'root';
-    private string $password = '';
+    private string $dbName = 'clinicdb';
+    private string $username = 'webclinic';
+    private string $password = 'dev_admin';
     private ?PDO $conn = null;
 
     public function getConnection(): PDO {
