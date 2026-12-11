@@ -1,7 +1,7 @@
 <?php
-class authentication{
+interface authentication{
 
-
+public function validate();
 }
 
 ?>
