@@ -52,7 +52,12 @@ if ($d->format("N") == 7) fail("The clinic is closed on Sundays.");
 
 // Checks doctor availability for specific date and time, if not then prompts user na pumili ng ibang doctor
 try {
-    $sql = "...";
+    
+    $sql = "SELECT d.doctorId, d.fullName, d.roleTitle
+            FROM doctor d
+            JOIN doctorAvailability a ON a.doctorId = d.doctorId AND a.dayOfWeek = :day
+            WHERE FIND_IN_SET(:service, d.services) > 0
+              AND d.doctorId NOT IN (SELECT doctorId FROM appointment WHERE apptDate = :date AND apptTime = :time)";
     $params = ["day" => (int) $d->format("N"), "service" => $service, "date" => $apptDate, "time" => $apptTime];
 
     if ($doctorId > 0) {
@@ -66,30 +71,47 @@ try {
     $doctor = $stmt->fetch();
     if (!$doctor) fail("Sorry, that doctor or time is no longer available. Please pick another.", 409);
 
-// Gives the users a success message if the appointment is booked successfully, also formats the date to a more readable format
-    $insert = $conn->prepare("INSERT INTO appointment ... VALUES (...)");
+    
+    $insert = $conn->prepare(
+        "INSERT INTO appointment
+         (doctorId, service, consultType, patientType, firstName, lastName, email, mobile, apptDate, apptTime, reason)
+         VALUES
+         (:doctorId, :service, :consultType, :patientType, :firstName, :lastName, :email, :mobile, :apptDate, :apptTime, :reason)"
+    );
+
     $insert->execute([
-        ...
-        "reason" => $reason === "" ? null : $reason,
+        "doctorId"    => $doctor["doctorId"],
+        "service"     => $service,
+        "consultType" => $consultType,
+        "patientType" => $patientType,
+        "firstName"   => $firstName,
+        "lastName"    => $lastName,
+        "email"       => $email,
+        "mobile"      => $mobile,
+        "apptDate"    => $apptDate,
+        "apptTime"    => $apptTime,
+        "reason"      => ($reason === "") ? null : $reason,
     ]);
 
+    
     echo json_encode([
-        "status" => "Success",
+        "status"  => "Success",
         "message" => "Your appointment has been booked.",
         "appointment" => [
             "referenceNo" => "APT-" . str_pad($conn->lastInsertId(), 5, "0", STR_PAD_LEFT),
             "patient"     => "$firstName $lastName",
-            ...
+            "service"     => $service,
+            "consultType" => $consultType,
+            "doctor"      => $doctor["fullName"] . " (" . $doctor["roleTitle"] . ")",
             "date"        => $d->format("l, F j, Y"),
-            ...
+            "time"        => $slots[$apptTime],
+            "status"      => "Pending",
         ],
     ]);
 
-    // Prompts the user to try again later if any errors occur using this catch block
-    } catch (PDOException $e) {
+} catch (PDOException $e) {
     if ($e->getCode() === "23000") fail("Someone just booked that slot. Please choose another time.", 409);
     error_log("bookAppointment: " . $e->getMessage());
     fail("Booking problem. Please try again.", 500);
 }
 ?>
-
