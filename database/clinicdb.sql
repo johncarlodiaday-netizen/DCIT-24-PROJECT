@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 11, 2026 at 02:18 PM
+-- Generation Time: Dec 12, 2026 at 06:49 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -37,6 +37,29 @@ CREATE TABLE `account` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `appointment`
+--
+
+CREATE TABLE `appointment` (
+  `appointmentId` int(11) NOT NULL,
+  `doctorId` int(11) NOT NULL,
+  `service` varchar(50) NOT NULL,
+  `consultType` varchar(20) NOT NULL,
+  `patientType` varchar(20) NOT NULL,
+  `firstName` varchar(50) NOT NULL,
+  `lastName` varchar(50) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `mobile` varchar(20) NOT NULL,
+  `apptDate` date NOT NULL,
+  `apptTime` time NOT NULL,
+  `reason` varchar(300) DEFAULT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'Pending',
+  `createdAt` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `contact`
 --
 
@@ -51,6 +74,93 @@ CREATE TABLE `contact` (
   `province` varchar(100) NOT NULL,
   `zip` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `doctor`
+--
+
+CREATE TABLE `doctor` (
+  `doctorId` int(11) NOT NULL,
+  `fullName` varchar(100) NOT NULL,
+  `roleTitle` varchar(100) NOT NULL,
+  `services` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `doctor`
+--
+
+INSERT INTO `doctor` (`doctorId`, `fullName`, `roleTitle`, `services`) VALUES
+(1, 'Dr. Sample One, MD', 'Radiologist', 'CT Scan,X-ray'),
+(2, 'Dr. Sample Two, MD', 'Radiologist', 'CT Scan,X-ray'),
+(3, 'Dr. Sample Three, MD', 'Pathologist', 'Laboratory Testing,Urinalysis'),
+(4, 'Dr. Sample Four, MD', 'General Physician', 'Laboratory Testing,Urinalysis'),
+(5, 'Dr. Sample Five, MD', 'Urologist', 'Urinalysis'),
+(6, 'Sample Six, RMT', 'Medical Technologist', 'Laboratory Testing,Urinalysis'),
+(7, 'Sample Seven, RRT', 'Radiologic Technologist', 'X-ray,CT Scan'),
+(8, 'Sample Eight, RN', 'Registered Nurse', 'Laboratory Testing');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `doctoravailability`
+--
+
+CREATE TABLE `doctoravailability` (
+  `availabilityId` int(11) NOT NULL,
+  `doctorId` int(11) NOT NULL,
+  `dayOfWeek` tinyint(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `doctoravailability`
+--
+
+INSERT INTO `doctoravailability` (`availabilityId`, `doctorId`, `dayOfWeek`) VALUES
+(1, 1, 1),
+(2, 1, 2),
+(3, 1, 3),
+(4, 1, 4),
+(5, 1, 5),
+(6, 1, 6),
+(7, 2, 1),
+(9, 2, 3),
+(11, 2, 5),
+(14, 3, 2),
+(16, 3, 4),
+(18, 3, 6),
+(19, 4, 1),
+(20, 4, 2),
+(21, 4, 3),
+(22, 4, 4),
+(23, 4, 5),
+(24, 4, 6),
+(25, 5, 1),
+(26, 5, 2),
+(27, 5, 3),
+(28, 5, 4),
+(29, 5, 5),
+(30, 5, 6),
+(31, 6, 1),
+(32, 6, 2),
+(33, 6, 3),
+(34, 6, 4),
+(35, 6, 5),
+(36, 6, 6),
+(37, 7, 1),
+(38, 7, 2),
+(39, 7, 3),
+(40, 7, 4),
+(41, 7, 5),
+(42, 7, 6),
+(43, 8, 1),
+(44, 8, 2),
+(45, 8, 3),
+(46, 8, 4),
+(47, 8, 5),
+(48, 8, 6);
 
 -- --------------------------------------------------------
 
@@ -88,11 +198,31 @@ ALTER TABLE `account`
   ADD UNIQUE KEY `regEmail` (`regEmail`);
 
 --
+-- Indexes for table `appointment`
+--
+ALTER TABLE `appointment`
+  ADD PRIMARY KEY (`appointmentId`),
+  ADD UNIQUE KEY `noDoubleBooking` (`doctorId`,`apptDate`,`apptTime`);
+
+--
 -- Indexes for table `contact`
 --
 ALTER TABLE `contact`
   ADD PRIMARY KEY (`contactId`),
   ADD UNIQUE KEY `accountId` (`accountId`);
+
+--
+-- Indexes for table `doctor`
+--
+ALTER TABLE `doctor`
+  ADD PRIMARY KEY (`doctorId`);
+
+--
+-- Indexes for table `doctoravailability`
+--
+ALTER TABLE `doctoravailability`
+  ADD PRIMARY KEY (`availabilityId`),
+  ADD KEY `doctorId` (`doctorId`);
 
 --
 -- Indexes for table `patientinfo`
@@ -109,29 +239,59 @@ ALTER TABLE `patientinfo`
 -- AUTO_INCREMENT for table `account`
 --
 ALTER TABLE `account`
-  MODIFY `accountId` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `accountId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `appointment`
+--
+ALTER TABLE `appointment`
+  MODIFY `appointmentId` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `contact`
 --
 ALTER TABLE `contact`
-  MODIFY `contactId` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `contactId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `doctor`
+--
+ALTER TABLE `doctor`
+  MODIFY `doctorId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `doctoravailability`
+--
+ALTER TABLE `doctoravailability`
+  MODIFY `availabilityId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
 -- AUTO_INCREMENT for table `patientinfo`
 --
 ALTER TABLE `patientinfo`
-  MODIFY `patientInfoId` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `patientInfoId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
 --
 
 --
+-- Constraints for table `appointment`
+--
+ALTER TABLE `appointment`
+  ADD CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`);
+
+--
 -- Constraints for table `contact`
 --
 ALTER TABLE `contact`
   ADD CONSTRAINT `contact_ibfk_1` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`);
+
+--
+-- Constraints for table `doctoravailability`
+--
+ALTER TABLE `doctoravailability`
+  ADD CONSTRAINT `doctoravailability_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`);
 
 --
 -- Constraints for table `patientinfo`

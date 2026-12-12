@@ -24,6 +24,7 @@ SA SVG PICTURE NALANG NATIN YUNG GAGAMITIN SINCE PROJECT LANG NAMAN ITO SALAMAT 
 
   <main class="formContainer">
     <form class="form" action="#" method="post" data-leave-guard>
+      <p class="notice noticeError" id="bookMessage" role="alert" hidden></p>
       <p class="notice">New here? <a href="register.html"><strong>Register first</strong></a> so we can save your records. All fields are required unless marked optional.</p>
 
       <fieldset>
@@ -132,15 +133,7 @@ SA SVG PICTURE NALANG NATIN YUNG GAGAMITIN SINCE PROJECT LANG NAMAN ITO SALAMAT 
           <label for="doctor">Preferred doctor <span class="optional">(optional)</span></label>
           <select id="doctor" name="doctor">
             <option value="">Select</option>
-            <option value="Any available doctor">Any available doctor</option>
-            <option value="Dr. Sample One, MD">Dr. Sample One, MD</option>
-            <option value="Dr. Sample Two, MD">Dr. Sample Two, MD</option>
-            <option value="Dr. Sample Three, MD">Dr. Sample Three, MD</option>
-            <option value="Dr. Sample Four, MD">Dr. Sample Four, MD</option>
-            <option value="Dr. Sample Five, MD">Dr. Sample Five, MD</option>
-            <option value="Sample Six, RMT">Sample Six, RMT</option>
-            <option value="Sample Seven, RRT">Sample Seven, RRT</option>
-            <option value="Sample Eight, RN">Sample Eight, RN</option>
+            <option value="any">Any available doctor</option>
           </select>
           <small class="fieldHint">Leave blank if you have no preferred doctor.</small>
           <small class="fieldError">Please choose an option.</small>
@@ -157,16 +150,13 @@ SA SVG PICTURE NALANG NATIN YUNG GAGAMITIN SINCE PROJECT LANG NAMAN ITO SALAMAT 
         <div class="field">
           <label for="apptTime">Preferred time</label>
           <select id="apptTime" name="apptTime" required>
-            <option value="">Select</option>
-            <option value="8:00 AM">8:00 AM</option>
-            <option value="10:00 AM">10:00 AM</option>
-            <option value="1:00 PM">1:00 PM</option>
-            <option value="3:00 PM">3:00 PM</option>
+            <option value="">Select a service and date first</option>
           </select>
           <small class="fieldError">Please choose an option.</small>
         </div>
       </div>
 
+      <div id="availability" class="notice">Choose a service and a date to see which doctors are available.</div>
         <div class="field">
           <label for="reason">Reason for visit <span class="optional">(optional)</span></label>
           <textarea id="reason" name="reason" rows="4" maxlength="300"></textarea>
@@ -180,6 +170,11 @@ SA SVG PICTURE NALANG NATIN YUNG GAGAMITIN SINCE PROJECT LANG NAMAN ITO SALAMAT 
         <a href="../index.html">Cancel</a>
       </div>
     </form>
+    <section id="bookingSummary" class="form" hidden>
+      <h2>Appointment booked</h2>
+        <ul id="summaryList"></ul>
+        <a class="btn btnPrimary" href="appointment.html">Book another appointment</a>
+    </section>
   </main>
 
   <div id="siteFooter"></div>
