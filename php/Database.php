@@ -72,7 +72,7 @@ $pstmtContact->execute([
                 'city     '=>$c->city,
                 'province '=>$c->province, 
                 'zip      '=>$c->zip,    
-    $c->
+    
 
     ]);
 $pstmtPatientInfo->execute([
