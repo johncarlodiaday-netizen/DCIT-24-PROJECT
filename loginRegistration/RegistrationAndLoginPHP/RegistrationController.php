@@ -5,8 +5,8 @@ require_once __DIR__.'/../../php/Account.php';
 require_once __DIR__.'/../../php/Contact.php';
 require_once __DIR__.'/../../php/PatientInfo.php';
 
-$rawData = file_get_contents("php://input");
-$data = json_decode($rawData);
+$rawData = file_get_contents("php://input");// eto ang tatanggap ng fetch
+$data = json_decode($rawData);//
 $auth = new Authentication();
 
 try{

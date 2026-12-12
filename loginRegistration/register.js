@@ -15,7 +15,7 @@ e.preventDefault();
 
 try{
 const data = Object.fromEntries(new FormData(form));
-const response = await registrationLoginFetcher.registrationAuthentication(data);;
+const response = await registrationLoginFetcher.registrationAuthentication(data);
 console.log(data);
 console.log(response);
 }catch(error){
