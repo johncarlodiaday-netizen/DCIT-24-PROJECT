@@ -8,26 +8,38 @@ public function registrationAuthentication(Account $a,Contact $c, PatientInfo $p
 
     $db = new Database();
     $registrationExist = $db->registrationChecker($a->getUsername(),$a->getEmail());
-        
+
     if($registrationExist){
-    $response = new Response("Account already exist", "Failed");
+    $response = new Response("Account already exist", "Failed",false);
     return $response;
     }
 
     if(trim($a->getUsername()) === ''||trim($a->getPassword()) === ''||trim($a->getEmail()) === ''){
         
-    $response = new Response("username or password cannot be empty", "Failed");
+    $response = new Response("username or password cannot be empty", "Failed",false);
     return $response;
     }
 
-    $db->addAccount($a,$c,$p);
-    $response = new Response("Registration Succeful", "Suceess");
-    return $response;
-
-
+    return $db->addAccount($a,$c,$p);
     
-
 }
+
+public function loginAuthentication(object $data){
+$db = new Database();
+
+if(trim($data->username ?? '') ==='' || trim($data->password ?? '') ===''){
+return new Response("fields cannot be empty", "login failed", false);
+}
+
+if($db->loginChecker($data)->boolean){
+return new Response("LoginSucceful", "Success", true);
+}
+
+
+return new Response("username or password is wrong", "login failed", false);
+}
+
+
 }
 
 ?>

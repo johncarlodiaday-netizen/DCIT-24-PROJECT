@@ -18,7 +18,6 @@ class Database {
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
         }
-
         return $this->conn;
     }
 public function registrationChecker(string $username,string $email){
@@ -37,6 +36,25 @@ $conn = $this->getConnection();
     error_log("Error in checkingRegistrationInput". $e->getMessage());
     return false;
     }
+}
+public function loginChecker(object $data){
+try{
+$conn = $this->getConnection();
+$sql = "SELECT regUsername, regPassword from account where regUsername=:username";
+$pstmt = $conn->prepare($sql);
+$pstmt->execute([
+'username'=> $data->username,
+]);
+$user= $pstmt->fetch();
+
+if ($user && password_verify($data->password, $user['regPassword'])) {
+            return new Response("Login verified", "Success", true); // Or return $user / a Response object
+        }
+        return new Response("Login failed to verify", "Failed", false);
+}catch(PDOException $e){
+error_log("Error in Login". $e->getMessage());
+return new Response("Database error", "Failed", false);
+}
 }
 
 public function addAccount(Account $a,Contact $c,PatientInfo $p):Response{
@@ -58,7 +76,7 @@ $pstmtPatientInfo = $conn->prepare($sqlPatientInfo);
 
 $pstmtAccount->execute([
     'username'=> $a->getUsername(),
-    'password'=> $a->getPassword(),
+    'password'=> password_hash($a->getPassword(), PASSWORD_DEFAULT),
     'email'=> $a->getEmail(),
 
     ]);
@@ -93,10 +111,10 @@ $pstmtPatientInfo->execute([
     'emergencyMobile'  => $p->emergencyMobile
 
     ]);
-    return new Response("Registration complete", "Success");
+    return new Response("Registration complete", "Success",true);
     }catch(PDOException $e){
     error_log("Error in addingAccount". $e->getMessage());
-    return new Response("Registration problem", "Failed");
+    return new Response("Registration problem", "Failed",false);
     }
 
 }
