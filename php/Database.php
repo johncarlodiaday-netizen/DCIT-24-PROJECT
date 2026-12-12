@@ -2,8 +2,8 @@
 class Database {
     private string $host = 'localhost';
     private string $dbName = 'clinicdb';
-    private string $username = 'webclinic';
-    private string $password = 'dev_admin';
+    private string $username = 'root';
+    private string $password = '';
     private ?PDO $conn = null;
 
     public function getConnection(): PDO {
@@ -20,8 +20,10 @@ class Database {
 
         return $this->conn;
     }
-public function accountExist(string $username,string $email,PDO $conn){
- $sql ="Select username,email from account where username=:username or email=:email"; 
+public function registrationChecker(string $username,string $email){
+    try{
+$conn = $this->getConnection();    
+ $sql ="Select regUsername,regEmail from account where username=:username or email=:email"; 
 
  $pstmt = $conn->prepare($sql);
  $pstmt->execute([
@@ -30,12 +32,31 @@ public function accountExist(string $username,string $email,PDO $conn){
  ]);
 
  return (bool) $pstmt->fetch();
-
+    }catch(PDOException $e){
+    error_log("Error in checkingRegistrationInput". $e->getMessage());
+    return false;
+    }
 }
 
-//GAWA KA NG NAG IINSERT NG ACCOUNT DUN SA FUCKING DATABASE YOU FUCK
+public function addAccount(Account $a){
+    try{
+$conn = $this->getConnection();
+$sql = "INSERT INTO account(regUsername, regPassword, regEmail) 
+                     VALUES(:username,:password,:email)";
 
+$pstmt = $conn->prepare($sql);
 
+$pstmt->execute([
+    'username'=> $a->getUsername(),
+    'password'=> $a->getPassword(),
+    'email'=> $a->getEmail(),
+
+    ]);
+    }catch(PDOException $e){
+    error_log("Error in addingAccount". $e->getMessage());
+    }
+
+}
 
 }
 

@@ -1,19 +1,18 @@
 <?php
 class PatientInfo{
-private string $firstName;
-private ?string $middleName;
-private string $lastName;
-private ?string $suffix;
-private string $birthDate;
-private string $sex;
-private string $civilStatus;
-private string $nationality;
-private string $idType;
-private string $idNumber;
-
-private string $emergencyName;
-private ?string $emergencyRelation;
-private string $emergencyMobile;
+public string $firstName;
+public ?string $middleName;
+public string $lastName;
+public ?string $suffix;
+public string $birthDate;
+public string $sex;
+public string $civilStatus;
+public string $nationality;
+public string $idType;
+public string $idNumber;
+public string $emergencyName;
+public ?string $emergencyRelation;
+public string $emergencyMobile;
 
 
 public function __construct(

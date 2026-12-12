@@ -1,12 +1,12 @@
 <?php
 class Contact{
-private string $email;
-private string $mobile;
-private string $street;
-private string $barangay;
-private string $city;
-private string $province;
-private string $zip;
+public string $email;
+public string $mobile;
+public string $street;
+public string $barangay;
+public string $city;
+public string $province;
+public string $zip;
 
 public function __construct(
 string $email,
@@ -19,17 +19,17 @@ string $zip
 ){
 $this->email = $email;
 
-$this->mobile= $mobile;;
+$this->mobile= $mobile;
 
-$this->street= $street;;
+$this->street= $street;
 
-$this->barangay= $barangay;;
+$this->barangay= $barangay;
 
-$this->city= $city;;
+$this->city= $city;
 
-$this->province= $province;;
+$this->province= $province;
 
-$this->zip= $zip;;
+$this->zip= $zip;
 }
 
 }
