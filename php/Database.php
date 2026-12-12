@@ -47,30 +47,36 @@ $sqlAccount = "INSERT INTO account(regUsername, regPassword, regEmail)
 
 $sqlContact ="INSERT INTO contact(accountId, email, mobile, street, barangay, city, province, zip)
                            VALUES(:accountId,:email,:mobile,:street,:barangay,:city,:province,:zip)";
-$sqlPatientInfo = "INSERT INTO patientinfo(patientInfoId, accountId, firstName, middleName, lastName, suffix, birthDate, sex, civilStatus, nationality, idType, idNumber, emergencyName, emergencyRelation, emergencyMobile)
-                            VALUES(:patientInfoId, :accountId, :firstName, :middleName, :lastName, :suffix, :birthDate, :sex, :civilStatus, :nationality, :idType, :idNumber,:emergencyName,:emergencyRelation,:emergencyMobile)";
+$sqlPatientInfo = "INSERT INTO patientinfo( accountId, firstName, middleName, lastName, suffix, birthDate, sex, civilStatus, nationality, idType, idNumber, emergencyName, emergencyRelation, emergencyMobile)
+                            VALUES( :accountId, :firstName, :middleName, :lastName, :suffix, :birthDate, :sex, :civilStatus, :nationality, :idType, :idNumber,:emergencyName,:emergencyRelation,:emergencyMobile)";
 
 
 $pstmtAccount = $conn->prepare($sqlAccount);
 $pstmtContact = $conn->prepare($sqlContact);
 $pstmtPatientInfo = $conn->prepare($sqlPatientInfo);
 
-//TAPUSIN MO PAG ADD NG CREDENTIAL THEN PROCEED SA LOGIN
 $pstmtAccount->execute([
     'username'=> $a->getUsername(),
     'password'=> $a->getPassword(),
     'email'=> $a->getEmail(),
 
     ]);
+
+$accountId = (int) $conn->lastInsertId();
 $pstmtContact->execute([
-    'username'=> $a->getUsername(),
-    'password'=> $a->getPassword(),
-    'email'=> $a->getEmail(),
+                'accountId'=>$accountId, 
+                'email    '=>$c->email,
+                'mobile   '=>$c->mobile,
+                'street   '=>$c->street,
+                'barangay '=>$c->barangay,
+                'city     '=>$c->city,
+                'province '=>$c->province, 
+                'zip      '=>$c->zip,    
+    $c->
 
     ]);
 $pstmtPatientInfo->execute([
-    'patientInfoId'    => $p->patientInfoId, 
-    'accountId    '    => $p->accountId , 
+    'accountId    '    => $accountId, 
     'firstName    '    => $p->firstName ,
     'middleName   '    => $p->middleName ,
     'lastName     '    => $p->lastName,
