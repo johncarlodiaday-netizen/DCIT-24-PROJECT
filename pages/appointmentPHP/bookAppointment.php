@@ -50,6 +50,8 @@ $d = DateTime::createFromFormat("Y-m-d", $apptDate);
 if (!$d || $d->format("Y-m-d") !== $apptDate || $apptDate <= date("Y-m-d")) fail("Please choose a date from tomorrow onwards.");
 if ($d->format("N") == 7) fail("The clinic is closed on Sundays.");
 
+$conn = (new Database())->getConnection();
+
 // Checks doctor availability for specific date and time, if not then prompts user na pumili ng ibang doctor
 try {
     
