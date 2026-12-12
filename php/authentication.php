@@ -8,8 +8,7 @@ public function registrationAuthentication(Account $a,Contact $c, PatientInfo $p
 
     $db = new Database();
     $registrationExist = $db->registrationChecker($a->getUsername(),$a->getEmail());
-    $patientId = $db->getAccountId($a->getUsername());
-    
+        
     if($registrationExist){
     $response = new Response("Account already exist", "Failed");
     return $response;
@@ -17,7 +16,7 @@ public function registrationAuthentication(Account $a,Contact $c, PatientInfo $p
 
     if(trim($a->getUsername()) === ''||trim($a->getPassword()) === ''||trim($a->getEmail()) === ''){
         
-    $response = new Response("Account already exist", "Failed");
+    $response = new Response("username or password cannot be empty", "Failed");
     return $response;
     }
 

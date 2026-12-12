@@ -5,6 +5,7 @@ class Database {
     private string $username = 'root';
     private string $password = '';
     private ?PDO $conn = null;
+    
 
     public function getConnection(): PDO {
         if ($this->conn === null) {
@@ -23,7 +24,7 @@ class Database {
 public function registrationChecker(string $username,string $email){
     try{
 $conn = $this->getConnection();    
- $sql ="Select regUsername,regEmail from account where username=:username or email=:email"; 
+ $sql ="Select regUsername,regEmail from account where regUsername=:username or regEmail=:email"; 
 
  $pstmt = $conn->prepare($sql);
  $pstmt->execute([
@@ -38,7 +39,7 @@ $conn = $this->getConnection();
     }
 }
 
-public function addAccount(Account $a,Contact $c,PatientInfo $p){
+public function addAccount(Account $a,Contact $c,PatientInfo $p):Response{
 try{
 
 $conn = $this->getConnection();
@@ -65,55 +66,41 @@ $pstmtAccount->execute([
 $accountId = (int) $conn->lastInsertId();
 $pstmtContact->execute([
                 'accountId'=>$accountId, 
-                'email    '=>$c->email,
-                'mobile   '=>$c->mobile,
-                'street   '=>$c->street,
-                'barangay '=>$c->barangay,
-                'city     '=>$c->city,
-                'province '=>$c->province, 
-                'zip      '=>$c->zip,    
+                'email'    =>$c->email,
+                'mobile'   =>$c->mobile,
+                'street'   =>$c->street,
+                'barangay' =>$c->barangay,
+                'city'     =>$c->city,
+                'province' =>$c->province, 
+                'zip'      =>$c->zip,    
     
 
     ]);
 $pstmtPatientInfo->execute([
-    'accountId    '    => $accountId, 
-    'firstName    '    => $p->firstName ,
-    'middleName   '    => $p->middleName ,
-    'lastName     '    => $p->lastName,
-    'suffix       '    => $p->suffix,
-    'birthDate    '    => $p->birthDate,
-    'sex          '    => $p->sex ,
-    'civilStatus  '    => $p->civilStatus ,
-    'nationality  '    => $p->nationality ,
-    'idType       '    => $p->idType,
-    'idNumber     '    => $p->idNumber,
+    'accountId'        => $accountId, 
+    'firstName'        => $p->firstName ,
+    'middleName'       => $p->middleName ,
+    'lastName'         => $p->lastName,
+    'suffix'           => $p->suffix,
+    'birthDate'        => $p->birthDate,
+    'sex'              => $p->sex ,
+    'civilStatus'      => $p->civilStatus ,
+    'nationality'      => $p->nationality ,
+    'idType'           => $p->idType,
+    'idNumber'         => $p->idNumber,
     'emergencyName'    => $p->emergencyName,
     'emergencyRelation'=> $p->emergencyRelation,
     'emergencyMobile'  => $p->emergencyMobile
 
     ]);
+    return new Response("Registration complete", "Success");
     }catch(PDOException $e){
     error_log("Error in addingAccount". $e->getMessage());
+    return new Response("Registration problem", "Failed");
     }
 
 }
-public function getAccountId(string $username){
-try{
-$conn = $this->getConnection();
-$sql='SELECT accountId from account where regUsername = :username';
 
-$pstmt = $conn->prepare($sql);
-$pstmt->execute([
-    'username'=>$username
-]);
-$id = $pstmt->fetchColumn();
-return $id !==false?(int) $id:null;
-}catch(PDOException $e){
-    error_log('Error in getting accountId' . $e->getMessage());
-    return null;
-    }
-
-}
 }
 
 ?>
