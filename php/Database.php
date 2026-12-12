@@ -38,18 +38,52 @@ $conn = $this->getConnection();
     }
 }
 
-public function addAccount(Account $a){
-    try{
+public function addAccount(Account $a,Contact $c,PatientInfo $p){
+try{
+
 $conn = $this->getConnection();
-$sql = "INSERT INTO account(regUsername, regPassword, regEmail) 
+$sqlAccount = "INSERT INTO account(regUsername, regPassword, regEmail) 
                      VALUES(:username,:password,:email)";
 
-$pstmt = $conn->prepare($sql);
+$sqlContact ="INSERT INTO contact(accountId, email, mobile, street, barangay, city, province, zip)
+                           VALUES(:accountId,:email,:mobile,:street,:barangay,:city,:province,:zip)";
+$sqlPatientInfo = "INSERT INTO patientinfo(patientInfoId, accountId, firstName, middleName, lastName, suffix, birthDate, sex, civilStatus, nationality, idType, idNumber, emergencyName, emergencyRelation, emergencyMobile)
+                            VALUES(:patientInfoId, :accountId, :firstName, :middleName, :lastName, :suffix, :birthDate, :sex, :civilStatus, :nationality, :idType, :idNumber,:emergencyName,:emergencyRelation,:emergencyMobile)";
 
-$pstmt->execute([
+
+$pstmtAccount = $conn->prepare($sqlAccount);
+$pstmtContact = $conn->prepare($sqlContact);
+$pstmtPatientInfo = $conn->prepare($sqlPatientInfo);
+
+//TAPUSIN MO PAG ADD NG CREDENTIAL THEN PROCEED SA LOGIN
+$pstmtAccount->execute([
     'username'=> $a->getUsername(),
     'password'=> $a->getPassword(),
     'email'=> $a->getEmail(),
+
+    ]);
+$pstmtContact->execute([
+    'username'=> $a->getUsername(),
+    'password'=> $a->getPassword(),
+    'email'=> $a->getEmail(),
+
+    ]);
+$pstmtPatientInfo->execute([
+    'patientInfoId'    => $p->patientInfoId, 
+    'accountId    '    => $p->accountId , 
+    'firstName    '    => $p->firstName ,
+    'middleName   '    => $p->middleName ,
+    'lastName     '    => $p->lastName,
+    'suffix       '    => $p->suffix,
+    'birthDate    '    => $p->birthDate,
+    'sex          '    => $p->sex ,
+    'civilStatus  '    => $p->civilStatus ,
+    'nationality  '    => $p->nationality ,
+    'idType       '    => $p->idType,
+    'idNumber     '    => $p->idNumber,
+    'emergencyName'    => $p->emergencyName,
+    'emergencyRelation'=> $p->emergencyRelation,
+    'emergencyMobile'  => $p->emergencyMobile
 
     ]);
     }catch(PDOException $e){
@@ -57,7 +91,23 @@ $pstmt->execute([
     }
 
 }
+public function getAccountId(string $username){
+try{
+$conn = $this->getConnection();
+$sql='SELECT accountId from account where regUsername = :username';
 
+$pstmt = $conn->prepare($sql);
+$pstmt->execute([
+    'username'=>$username
+]);
+$id = $pstmt->fetchColumn();
+return $id !==false?(int) $id:null;
+}catch(PDOException $e){
+    error_log('Error in getting accountId' . $e->getMessage());
+    return null;
+    }
+
+}
 }
 
 ?>

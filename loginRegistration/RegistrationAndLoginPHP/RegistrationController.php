@@ -38,7 +38,7 @@ $patientInfo =  new PatientInfo(
                                 $data->emergencyMobile);
 
 
-echo json_encode($auth->registrationAuthentication($accountInfo));
+echo json_encode($auth->registrationAuthentication($accountInfo,$contactInfo,$patientInfo));
 
 }catch(mysqli_sql_exception $e){
  http_response_code(500);
