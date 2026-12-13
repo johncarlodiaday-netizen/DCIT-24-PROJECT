@@ -208,7 +208,7 @@ function initSearch() {
 
 function initLanguage() {
   const lang = (document.cookie.match(/googtrans=\/en\/(\w+)/) || [])[1] || "en";
-
+  
   document.querySelectorAll("[data-lang]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     btn.addEventListener("click", () => {

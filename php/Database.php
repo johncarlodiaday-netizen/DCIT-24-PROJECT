@@ -63,7 +63,6 @@ error_log("Error in Login". $e->getMessage());
 return new Response("Database error", "Failed", false);
 }
 }
-
 public function addAccount(Account $a,Contact $c,PatientInfo $p):Response{
 try{
 
@@ -124,6 +123,11 @@ $pstmtPatientInfo->execute([
     return new Response("Registration problem", "Failed",false);
     }
 
+}
+
+public function getAppointment(){
+    // gawa ka function na nag geget dun sa appointment using start_session(); 
+    //tapos $_SESSION['accountId'] tapos select everything use fetchAll() sa php;
 }
 
 }

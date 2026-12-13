@@ -16,13 +16,7 @@ const daysFromToday = (n) => {
 };
 
 const appointments = [
-  { patient: "Sample Patient One", service: "CT Scan", type: "Face-to-face", doctor: "Dr. Sample One, MD", date: daysFromToday(0), status: "Confirmed" },
-  { patient: "Sample Patient Two", service: "Laboratory Testing", type: "Face-to-face", doctor: "Sample Six, RMT", date: daysFromToday(0), status: "Pending" },
-  { patient: "Sample Patient Three", service: "X-ray", type: "Face-to-face", doctor: "Sample Seven, RRT", date: daysFromToday(1), status: "Pending" },
-  { patient: "Sample Patient Four", service: "Urinalysis", type: "Online", doctor: "Dr. Sample Five, MD", date: daysFromToday(2), status: "Confirmed" },
-  { patient: "Sample Patient One", service: "Laboratory Testing", type: "Online", doctor: "Dr. Sample Four, MD", date: daysFromToday(3), status: "Cancelled" },
-  { patient: "Sample Patient Five", service: "CT Scan", type: "Face-to-face", doctor: "Dr. Sample Two, MD", date: daysFromToday(5), status: "Pending" },
-];
+]; // dito mo store man
 
 const tableBody = document.querySelector(".table tbody");
 const toolbar = document.querySelector(".toolbar");
