@@ -2,8 +2,9 @@ import { mountLayout } from "./shared/layout.js";
 import { services, checkups } from "./shared/siteData.js";
 
 
-
-
+if (localStorage.getItem('status')=== null) {
+    localStorage.setItem('status',0);
+}
 const DEFAULT_TIME = "8:00 AM";
 
 const $ = (id) => document.getElementById(id);

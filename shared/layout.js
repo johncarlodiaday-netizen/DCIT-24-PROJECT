@@ -266,6 +266,7 @@ export function initScrollSpy() {
     if (target) spy.observe(target);
   });
 }
+
 export function loginUiUpdate(){
 const patientInfo = document.getElementById('patientInfo');
 const formContainer = document.getElementById('formContainer');
