@@ -134,6 +134,7 @@ export function checkLoginBeforeBooking() {
     return false; // Tells your submit handler to stop
   }
 
+  
   if (bookMessage) bookMessage.hidden = true;
   return true; // User is logged in
 }
