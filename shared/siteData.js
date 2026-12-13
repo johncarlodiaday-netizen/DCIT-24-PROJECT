@@ -55,13 +55,13 @@ export const checkups = [
     title: "Online Check-up",
     text: "Consult with a doctor online, from wherever you are.",
     label: "Book online",
-    href: "pages/appointment.html?type=Online",
+    href: "Appointment/appointment.html?type=Online",
   },
   {
     title: "Face-to-Face Check-up",
     text: "Visit the clinic and see your doctor in person.",
     label: "Book a visit",
-    href: "pages/appointment.html?type=Face-to-face",
+    href: "Appointment/appointment.html?type=Face-to-face",
   },
   {
     title: "Medical Certificate",
@@ -80,21 +80,21 @@ export const nav = [
     children: services.map((s) => ({ label: s.name, href: s.href })),
   },
   { label: "Find a Doctor", href: "pages/findADoctor.html", match: ["findADoctor"] },
-  { label: "Appointments", href: "pages/appointment.html", match: ["appointment"] },
+  { label: "Appointments", href: "Appointment/appointment.html", match: ["appointment"] },
   { label: "Requests", href: "pages/requests.html", match: ["requests"] },
   { label: "Dashboard", href: "pages/dashboard.html", match: ["dashboard"] },
 ];
 
 export const patientLinks = [
   { label: "Find a Doctor", href: "pages/findADoctor.html" },
-  { label: "Make an Appointment", href: "pages/appointment.html" },
+  { label: "Make an Appointment", href: "Appointment/appointment.html" },
   { label: "Medical Certificate", href: "pages/requests.html" },
   { label: "Make an Enquiry", href: "pages/enquiry.html" },
 ];
 
 const pages = [
   { title: "Find a Doctor", href: "pages/findADoctor.html", keywords: "specialist professional" },
-  { title: "Make an Appointment", href: "pages/appointment.html", keywords: "book online face-to-face check-up" },
+  { title: "Make an Appointment", href: "Appointment/appointment.html", keywords: "book online face-to-face check-up" },
   { title: "Request a Medical Certificate", href: "pages/requests.html", keywords: "med cert" },
   { title: "Make an Enquiry", href: "pages/enquiry.html", keywords: "question contact" },
   { title: "Register", href: "pages/register.html", keywords: "patient account sign up" },
