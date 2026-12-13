@@ -75,6 +75,7 @@ async function loadAvailability() {
     refreshDropdowns();
     return;
   }
+  //Responsible for getters
   const url = `appointmentPHP/getAvailability.php?service=${encodeURIComponent(serviceSelect.value)}&date=${dateInput.value}`;
   try {
     const response = await fetch(url);        // call the PHP file

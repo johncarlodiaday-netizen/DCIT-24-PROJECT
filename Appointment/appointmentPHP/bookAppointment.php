@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 // Same stuff sa getAvailability.php... ps: header converted to json then slots for the time na available for booking
 header("Content-Type: application/json");
 date_default_timezone_set("Asia/Manila");
@@ -51,7 +51,6 @@ if (!$d || $d->format("Y-m-d") !== $apptDate || $apptDate <= date("Y-m-d")) fail
 if ($d->format("N") == 7) fail("The clinic is closed on Sundays.");
 
 $conn = (new Database())->getConnection();
-
 // Checks doctor availability for specific date and time, if not then prompts user na pumili ng ibang doctor
 try {
     
@@ -76,12 +75,13 @@ try {
     
     $insert = $conn->prepare(
         "INSERT INTO appointment
-         (doctorId, service, consultType, patientType, firstName, lastName, email, mobile, apptDate, apptTime, reason)
+         (accountId, doctorId, service, consultType, patientType, firstName, lastName, email, mobile, apptDate, apptTime, reason)
          VALUES
-         (:doctorId, :service, :consultType, :patientType, :firstName, :lastName, :email, :mobile, :apptDate, :apptTime, :reason)"
+         (:accountId ,:doctorId, :service, :consultType, :patientType, :firstName, :lastName, :email, :mobile, :apptDate, :apptTime, :reason)"
     );
 
     $insert->execute([
+        "accountId"   => $_SESSION['accountId'],
         "doctorId"    => $doctor["doctorId"],
         "service"     => $service,
         "consultType" => $consultType,
