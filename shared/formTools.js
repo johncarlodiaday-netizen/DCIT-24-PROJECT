@@ -119,3 +119,22 @@ export function initForm() {
   initLeaveGuard();
   initPasswordToggle();
 }
+
+export function checkLoginBeforeBooking() {
+  const status = localStorage.getItem('status');
+  const bookMessage = document.getElementById('bookMessage');
+
+  // Check if status is '0' or null (not logged in)
+  if (status === '0' || status !== '1') {
+    if (bookMessage) {
+      bookMessage.innerHTML = 'Please <a href="../loginRegistration/login.html"><strong>log in first</strong></a> before making an appointment.';
+      bookMessage.hidden = false;
+      bookMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return false; // Tells your submit handler to stop
+  }
+
+  if (bookMessage) bookMessage.hidden = true;
+  return true; // User is logged in
+}
+

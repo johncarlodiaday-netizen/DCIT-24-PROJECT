@@ -73,11 +73,7 @@ function renderHeader(current) {
         </form>
         <div class="navbarActions">
           <a class="btn btnGhost" href="${link("pages/findADoctor.html")}">Find a Doctor</a>
-<<<<<<< HEAD
-          <a class="btn btnPrimary" href="${link("pages/Appointment/appointment.html")}">Make an Appointment</a>
-=======
           <a class="btn btnPrimary" href="${link("Appointment/appointment.html")}">Make an Appointment</a>
->>>>>>> 566b00ef2c27af0ca6d25d4af5e3f0e5656fc9cb
         </div>
         <button type="button" class="hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
         <nav class="mainnav" aria-label="Main">
@@ -270,3 +266,21 @@ export function initScrollSpy() {
     if (target) spy.observe(target);
   });
 }
+export function loginUiUpdate(){
+const patientInfo = document.getElementById('patientInfo');
+const formContainer = document.getElementById('formContainer');
+const pageHeader = document.getElementById('pageHeader');
+
+if(localStorage.getItem('status') === '1'){
+  if (pageHeader) pageHeader.style.display = 'none';
+  if (formContainer) formContainer.style.display = 'none';
+  patientInfo?.classList.add('active');
+  } else {
+    // Logged OUT: bring header & form back, hide patientInfo
+  if (pageHeader) pageHeader.style.display = ''; // resets to default CSS
+  if (formContainer) formContainer.style.display = ''; // resets to default CSS
+  patientInfo?.classList.remove('active');
+}
+}
+
+

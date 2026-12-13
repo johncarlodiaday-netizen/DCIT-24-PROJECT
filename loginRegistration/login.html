@@ -13,14 +13,13 @@
 <body>
   <div id="siteHeader"></div>
 
-  <section class="pageHeader">
+  <section class="pageHeader" id="pageHeader">
     <div class="container">
       <p class="breadcrumb">Home &rsaquo; Log in</p>
       <h1>Log in to your account</h1>
     </div>
   </section>
-
-  <main class="formContainer formContainerNarrow">
+  <main class="formContainer formContainerNarrow" id="formContainer">
     <form class="form" action="#" method="post" id="loginForm">
       <p class="notice noticeError" hidden>Incorrect username or password.</p>
       <fieldset>
@@ -44,6 +43,13 @@
       </div>
     </form>
   </main>
+  <div class="patientInfo" id="patientInfo">
+    <div class="parentProfileInfo">
+      <button class="profilePic" id="profilePic"></button>
+      <a href="" id="logoutBtn">logout</a>
+    </div>
+
+  </div>
 
   <div id="siteFooter"></div>
   <script type="module" src="login.js"></script>

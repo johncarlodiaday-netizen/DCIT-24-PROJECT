@@ -39,7 +39,7 @@ export default class registrationLoginFetcher{
 
         
     }
-    static async logoutBtn(btn){
+    static async logoutFunction(){
     const response = await fetch("RegistrationAndLoginPHP/LoginController.php?action=logout", {
     method: "POST",
     credentials: "include"
@@ -49,12 +49,7 @@ export default class registrationLoginFetcher{
         console.log("Backend Response:", data);
         throw new Error(data.status|| data.message||data.text);
         }
-        if(!data.boolean){
-            return false;
-        }
-        else{
-            return true;
-        }
+        return data;
 
     }
     

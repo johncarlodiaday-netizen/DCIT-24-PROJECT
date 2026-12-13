@@ -1,10 +1,12 @@
 // Patient registration: terms dialog (kailangan muna basahin), password match, birth date limit.
 import { mountLayout } from "../shared/layout.js";
+import { loginUiUpdate } from "../shared/layout.js";
 import { initForm } from "../shared/formTools.js";
 import { initMobileInputs, setCustomError, toDateInputValue } from "../shared/formHelpers.js";
 import registrationLoginFetcher from "./registrationLoginFetcher.js";
 
 mountLayout("register");
+loginUiUpdate();
 
 initForm();
 const form = document.getElementById('registrationForm');
@@ -18,6 +20,7 @@ const data = Object.fromEntries(new FormData(form));
 const response = await registrationLoginFetcher.registrationAuthentication(data);
 console.log(data);
 console.log(response);
+form.value = "";
 }catch(error){
  console.log(error.message);
 }                                                                

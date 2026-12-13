@@ -1,2 +1,30 @@
 .formContainerNarrow { margin-top: 4rem; }
 .passwordToggle { margin-top: 0.25rem; }
+
+
+
+.patientInfo{
+    display: none;
+}
+
+.patientInfo.active{
+    display: block;
+    height: 100vh;width: 100%;
+    border: solid black;
+}
+.parentProfileInfo{
+    height: 300px;width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap:10px;
+}
+.profilePic{
+    height: 150px; width: 150px;
+    background-color: aquamarine;
+    border-radius: 50%;
+    margin: 50px;
+    border: none;
+    cursor: pointer;
+}
+

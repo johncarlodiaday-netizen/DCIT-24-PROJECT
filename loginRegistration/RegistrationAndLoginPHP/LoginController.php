@@ -17,7 +17,6 @@ try{
  if ($action === 'logout') {
         $response = $auth->logoutUser();
         http_response_code(200);
-        echo json_encode($response);
 }else{
 $response = $auth->loginAuthentication($data);
 if($response->boolean){

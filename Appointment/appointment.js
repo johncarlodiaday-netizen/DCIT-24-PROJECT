@@ -1,6 +1,6 @@
 // Make an Appointment: default date, "booking for someone else" fields, prefill mula sa links.
 import { mountLayout } from "../shared/layout.js";
-import { initForm } from "../shared/formTools.js";
+import { initForm,checkLoginBeforeBooking } from "../shared/formTools.js";
 import {
   initMobileInputs,
   initCharCounters,
@@ -10,6 +10,7 @@ import {
 } from "../shared/formHelpers.js";
 
 mountLayout("appointment");
+checkLoginBeforeBooking();
 
 // Preferred date: earliest is tomorrow (no Sunday), selected by default. Sundays are not allowed.
 function initDate() {
@@ -133,9 +134,15 @@ serviceSelect.addEventListener("change", loadAvailability);   // service changed
 dateInput.addEventListener("change", loadAvailability);       // date changed -> reload
 doctorSelect.addEventListener("change", refreshTimes);        // doctor changed -> new times
 
-// Send the booking to PHP
+// Send the booking to PHP-------------------------------
 form.addEventListener("submit", async (e) => {
-  e.preventDefault();                          // stop the page from reloading
+  e.preventDefault();          
+  if(localStorage.getItem('status') === '0'){
+    messageBox.innerHTML = 'Please <a href="../loginRegistration/login.html"><strong>log in first</strong></a> before booking an appointment.';
+    messageBox.hidden = false;
+    messageBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }                // stop the page from reloading
   messageBox.hidden = true;
 
   try {
