@@ -10,15 +10,20 @@ initForm();
 const params = new URLSearchParams(location.search);
 const notice = document.querySelector(".noticeError");
 const form = document.getElementById('loginForm');
+// eto yung sa pag log in
 form.addEventListener('submit',async(e)=>{
 e.preventDefault();
 try{
   const data = Object.fromEntries(new FormData(form));
-  const response = await registrationLoginFetcher.loginAuthentication(data);
-  console.log(data);
+  const response = await registrationLoginFetcher.loginAuthentication(data);// this returns a true so if it is true change the UI and logged in status
+   
+if(response.boolean){
   console.log(response);
-}catch(error){
-console.log(error.message);
+console.log("EDI OKAY");
+}
+
+  }catch(error){
+console.log("EDEJASDBKBAS",error.message);
 }
 
 })

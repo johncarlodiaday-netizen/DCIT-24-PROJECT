@@ -30,9 +30,32 @@ export default class registrationLoginFetcher{
             console.log("Backend Response:", data);
             throw new Error(data.status|| data.message||data.text);
         }
+        if(data.boolean){
+            return data;
+        }
+        else{
+            return false;
+        }
 
-        return data;
         
+    }
+    static async logoutBtn(btn){
+    const response = await fetch("RegistrationAndLoginPHP/LoginController.php?action=logout", {
+    method: "POST",
+    credentials: "include"
+    });
+    const data = await response.json();
+        if(!response.ok){
+        console.log("Backend Response:", data);
+        throw new Error(data.status|| data.message||data.text);
+        }
+        if(!data.boolean){
+            return false;
+        }
+        else{
+            return true;
+        }
+
     }
     
 }

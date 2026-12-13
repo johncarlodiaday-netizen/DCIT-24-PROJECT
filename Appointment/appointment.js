@@ -74,7 +74,7 @@ async function loadAvailability() {
     refreshDropdowns();
     return;
   }
-  const url = `AppointmentPHP/getAvailability.php?service=${encodeURIComponent(serviceSelect.value)}&date=${dateInput.value}`;
+  const url = `appointmentPHP/getAvailability.php?service=${encodeURIComponent(serviceSelect.value)}&date=${dateInput.value}`;
   try {
     const response = await fetch(url);        // call the PHP file
     const data = await response.json();       // read its JSON

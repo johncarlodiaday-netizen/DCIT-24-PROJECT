@@ -40,7 +40,7 @@ $conn = $this->getConnection();
 public function loginChecker(object $data){
 try{
 $conn = $this->getConnection();
-$sql = "SELECT regUsername, regPassword from account where regUsername=:username";
+$sql = "SELECT accountId,regUsername, regPassword from account where regUsername=:username";
 $pstmt = $conn->prepare($sql);
 $pstmt->execute([
 'username'=> $data->username,
@@ -48,7 +48,14 @@ $pstmt->execute([
 $user= $pstmt->fetch();
 
 if ($user && password_verify($data->password, $user['regPassword'])) {
-            return new Response("Login verified", "Success", true); // Or return $user / a Response object
+     if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+            $_SESSION['accountId'] = $user['accountId'];
+            $_SESSION['regUsername'] = $user['regUsername'];
+
+            return new Response("Login verified", "Success", true);
+             // Or return $user / a Response object
         }
         return new Response("Login failed to verify", "Failed", false);
 }catch(PDOException $e){

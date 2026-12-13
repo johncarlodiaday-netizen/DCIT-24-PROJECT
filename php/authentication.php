@@ -39,6 +39,27 @@ return new Response("LoginSucceful", "Success", true);
 return new Response("username or password is wrong", "login failed", false);
 }
 
+function logoutUser(): Response {
+    $_SESSION = [];
+
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+
+    session_destroy();
+
+    // Returns false in $response->boolean to toggle your JS logged-in switch OFF
+    return new Response("Logged out successfully", "Success", false);
+}
 
 }
 
