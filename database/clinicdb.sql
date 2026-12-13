@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 12, 2026 at 06:49 PM
+-- Generation Time: Dec 13, 2026 at 03:53 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -34,6 +34,13 @@ CREATE TABLE `account` (
   `regEmail` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `account`
+--
+
+INSERT INTO `account` (`accountId`, `regUsername`, `regPassword`, `regEmail`) VALUES
+(1, 'josh', '$2y$12$b71yYr4GlW5d3hyLWXu4AeAjKm5AEprPLWjjMiD/BhR4ko3W4Mjl.', 'joshnoahfenol@gmail.com');
+
 -- --------------------------------------------------------
 
 --
@@ -42,6 +49,7 @@ CREATE TABLE `account` (
 
 CREATE TABLE `appointment` (
   `appointmentId` int(11) NOT NULL,
+  `accountId` int(11) DEFAULT NULL,
   `doctorId` int(11) NOT NULL,
   `service` varchar(50) NOT NULL,
   `consultType` varchar(20) NOT NULL,
@@ -56,6 +64,13 @@ CREATE TABLE `appointment` (
   `status` varchar(20) NOT NULL DEFAULT 'Pending',
   `createdAt` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `appointment`
+--
+
+INSERT INTO `appointment` (`appointmentId`, `accountId`, `doctorId`, `service`, `consultType`, `patientType`, `firstName`, `lastName`, `email`, `mobile`, `apptDate`, `apptTime`, `reason`, `status`, `createdAt`) VALUES
+(1, NULL, 1, 'CT Scan', 'Online', 'New patient', 'Josh', 'Fenol', 'joshnoahfenol@gmail.com', '09052556331', '2026-12-14', '08:00:00', NULL, 'Pending', '2026-12-13 14:19:13');
 
 -- --------------------------------------------------------
 
@@ -74,6 +89,13 @@ CREATE TABLE `contact` (
   `province` varchar(100) NOT NULL,
   `zip` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `contact`
+--
+
+INSERT INTO `contact` (`contactId`, `accountId`, `email`, `mobile`, `street`, `barangay`, `city`, `province`, `zip`) VALUES
+(1, 1, 'joshnoahfenol@gmail.com', '09052556331', '007 Alas-as St.', '', 'ALFONSO', 'Cavite', '4123');
 
 -- --------------------------------------------------------
 
@@ -187,6 +209,13 @@ CREATE TABLE `patientinfo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `patientinfo`
+--
+
+INSERT INTO `patientinfo` (`patientInfoId`, `accountId`, `firstName`, `middleName`, `lastName`, `suffix`, `birthDate`, `sex`, `civilStatus`, `nationality`, `idType`, `idNumber`, `emergencyName`, `emergencyRelation`, `emergencyMobile`) VALUES
+(1, 1, 'Josh', '', 'Fenol', '', '0000-00-00', '', '', 'Filipino', '', '', '', '', '');
+
+--
 -- Indexes for dumped tables
 --
 
@@ -202,7 +231,8 @@ ALTER TABLE `account`
 --
 ALTER TABLE `appointment`
   ADD PRIMARY KEY (`appointmentId`),
-  ADD UNIQUE KEY `noDoubleBooking` (`doctorId`,`apptDate`,`apptTime`);
+  ADD UNIQUE KEY `noDoubleBooking` (`doctorId`,`apptDate`,`apptTime`),
+  ADD KEY `accountId` (`accountId`);
 
 --
 -- Indexes for table `contact`
@@ -245,7 +275,7 @@ ALTER TABLE `account`
 -- AUTO_INCREMENT for table `appointment`
 --
 ALTER TABLE `appointment`
-  MODIFY `appointmentId` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `appointmentId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `contact`
@@ -263,7 +293,7 @@ ALTER TABLE `doctor`
 -- AUTO_INCREMENT for table `doctoravailability`
 --
 ALTER TABLE `doctoravailability`
-  MODIFY `availabilityId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
+  MODIFY `availabilityId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT for table `patientinfo`
@@ -279,7 +309,8 @@ ALTER TABLE `patientinfo`
 -- Constraints for table `appointment`
 --
 ALTER TABLE `appointment`
-  ADD CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`);
+  ADD CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`),
+  ADD CONSTRAINT `appointment_ibfk_2` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`);
 
 --
 -- Constraints for table `contact`
