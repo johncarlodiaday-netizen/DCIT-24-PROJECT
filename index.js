@@ -79,7 +79,7 @@ function initQuickBook() {
       time: DEFAULT_TIME,
     });
 
-    goLink.href = `pages/appointment.html?${params.toString()}`;
+    goLink.href = `Appointment/appointment.html?${params.toString()}`;
   }
 
   form.addEventListener("input", updateQuickBook);

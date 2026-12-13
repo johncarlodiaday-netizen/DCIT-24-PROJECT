@@ -73,7 +73,11 @@ function renderHeader(current) {
         </form>
         <div class="navbarActions">
           <a class="btn btnGhost" href="${link("pages/findADoctor.html")}">Find a Doctor</a>
+<<<<<<< HEAD
           <a class="btn btnPrimary" href="${link("pages/Appointment/appointment.html")}">Make an Appointment</a>
+=======
+          <a class="btn btnPrimary" href="${link("Appointment/appointment.html")}">Make an Appointment</a>
+>>>>>>> 566b00ef2c27af0ca6d25d4af5e3f0e5656fc9cb
         </div>
         <button type="button" class="hamburger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
         <nav class="mainnav" aria-label="Main">

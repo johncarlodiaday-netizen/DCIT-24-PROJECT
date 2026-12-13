@@ -55,13 +55,13 @@ export const checkups = [
     title: "Online Check-up",
     text: "Consult with a doctor online, from wherever you are.",
     label: "Book online",
-    href: "pages/appointment.html?type=Online",
+    href: "Appointment/appointment.html?type=Online",
   },
   {
     title: "Face-to-Face Check-up",
     text: "Visit the clinic and see your doctor in person.",
     label: "Book a visit",
-    href: "pages/appointment.html?type=Face-to-face",
+    href: "Appointment/appointment.html?type=Face-to-face",
   },
   {
     title: "Medical Certificate",

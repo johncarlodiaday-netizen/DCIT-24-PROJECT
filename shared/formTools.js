@@ -76,6 +76,7 @@ export function initLeaveGuard() {
   document.body.append(dialog);
 
   document.addEventListener("click", (e) => {
+    if (leaving) return;
     const anchor = e.target.closest("a[href]");
     if (!anchor || dialog.contains(anchor)) return;
 
