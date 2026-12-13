@@ -167,4 +167,9 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
+// "Book another appointment": go straight back to a fresh form (no leave dialog)
+document.getElementById("bookAnother")?.addEventListener("click", () => {
+  location.href = "appointment.html";   // relative, so it works with any alias or folder
+});
+
 loadAvailability();   // run once when the page opens
