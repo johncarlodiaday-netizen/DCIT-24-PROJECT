@@ -15,7 +15,8 @@ form.addEventListener('submit',async(e)=>{
 e.preventDefault();
 try{
   const data = Object.fromEntries(new FormData(form));
-  const response = await registrationLoginFetcher.loginAuthentication(data);// this returns a true so if it is true change the UI and logged in status
+  // this returns a true so if it is true change the UI and logged in status| ETONG NASA BABANG CODE|
+  const response = await registrationLoginFetcher.loginAuthentication(data);          // <----------
    
 if(response.boolean){
   console.log(response);
