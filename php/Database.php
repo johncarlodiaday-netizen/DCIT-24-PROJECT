@@ -129,9 +129,6 @@ public function getAppointmentInfo(){
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    if (!isset($_SESSION['accountId'])) {
-    return [];
-}
     try{
     $conn = $this->getConnection();
     $sql = "SELECT * FROM appointment where accountId = :accountId";

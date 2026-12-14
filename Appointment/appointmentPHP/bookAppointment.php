@@ -50,12 +50,13 @@ $d = DateTime::createFromFormat("Y-m-d", $apptDate);
 if (!$d || $d->format("Y-m-d") !== $apptDate || $apptDate <= date("Y-m-d")) fail("Please choose a date from tomorrow onwards.");
 if ($d->format("N") == 7) fail("The clinic is closed on Sundays.");
 
+$conn = (new Database())->getConnection();
 // Checks doctor availability for specific date and time, if not then prompts user na pumili ng ibang doctor
 try {
-    $conn = (new Database())->getConnection();    
+    
     $sql = "SELECT d.doctorId, d.fullName, d.roleTitle
             FROM doctor d
-            JOIN doctoravailability a ON a.doctorId = d.doctorId AND a.dayOfWeek = :day
+            JOIN doctorAvailability a ON a.doctorId = d.doctorId AND a.dayOfWeek = :day
             WHERE FIND_IN_SET(:service, d.services) > 0
               AND d.doctorId NOT IN (SELECT doctorId FROM appointment WHERE apptDate = :date AND apptTime = :time)";
     $params = ["day" => (int) $d->format("N"), "service" => $service, "date" => $apptDate, "time" => $apptTime];
@@ -80,7 +81,7 @@ try {
     );
 
     $insert->execute([
-        "accountId" => $_SESSION['accountId'] ?? null,
+        "accountId"   => $_SESSION['accountId'],
         "doctorId"    => $doctor["doctorId"],
         "service"     => $service,
         "consultType" => $consultType,

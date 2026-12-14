@@ -83,7 +83,7 @@ async function loadAvailability() {
     doctors = data.doctors || [];
   } catch (error) {
     doctors = [];
-    availabilityBox.textContent = "Could not reach the server. Please try again.?";
+    availabilityBox.textContent = "Could not reach the server. Is XAMPP running?";
     return;
   }
   refreshDropdowns();
@@ -138,7 +138,7 @@ doctorSelect.addEventListener("change", refreshTimes);        // doctor changed 
 // APPOINTMENT SUBMIT BTN nandito yung logic using local storage na kung hindi logged in hindi mag proceed sa pag pa book
 form.addEventListener("submit", async (e) => {
   e.preventDefault();          
-  if(localStorage.getItem('status') !== '1'){
+  if(localStorage.getItem('status') === '0'){
     messageBox.innerHTML = 'Please <a href="../loginRegistration/login.html"><strong>log in first</strong></a> before booking an appointment.';
     messageBox.hidden = false;
     messageBox.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -150,7 +150,6 @@ form.addEventListener("submit", async (e) => {
     const payload = Object.fromEntries(new FormData(form));   // all fields that have a name=""
     const response = await fetch("AppointmentPHP/bookAppointment.php", {
       method: "POST",
-      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
