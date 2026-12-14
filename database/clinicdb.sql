@@ -1,16 +1,11 @@
-@ -1,56 +1,48 @@
--- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 -- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost    Database: clinicdb
--- ------------------------------------------------------
--- Server version	5.5.5-10.4.32-MariaDB
--- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 03:53 PM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.5.13
+-- Host: sql212.infinityfree.com
+-- Generation Time: Dec 14, 2026 at 06:44 AM
+-- Server version: 11.8.10-MariaDB
+-- PHP Version: 8.4.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,17 +15,10 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `clinicdb`
+-- Database: `if0_43611584_clinicdb`
 --
 
 -- --------------------------------------------------------
@@ -39,19 +27,10 @@ SET time_zone = "+00:00";
 -- Table structure for table `account`
 --
 
-DROP TABLE IF EXISTS `account`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `account` (
-  `accountId` int(11) NOT NULL AUTO_INCREMENT,
   `accountId` int(11) NOT NULL,
   `regUsername` varchar(50) NOT NULL,
   `regPassword` varchar(255) NOT NULL,
-  `regEmail` varchar(255) NOT NULL,
-  PRIMARY KEY (`accountId`),
-  UNIQUE KEY `regEmail` (`regEmail`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
   `regEmail` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -59,50 +38,40 @@ CREATE TABLE `account` (
 -- Dumping data for table `account`
 --
 
-LOCK TABLES `account` WRITE;
-/*!40000 ALTER TABLE `account` DISABLE KEYS */;
-INSERT INTO `account` VALUES (1,'asdf','$2y$10$37tptbtE7uh5B7UVxi2wYufoQsCJYpp3txH8L3kh9VjVZMPzmOneS','paredes0909548@gmail.com'),(2,'asdfg','$2y$10$kGci4PxdT3/KT4tGKW54GetN8y5S1Gnnb/4dpijZhatPZ9.K4cDbG','asd@gmail.com');
-/*!40000 ALTER TABLE `account` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `account` (`accountId`, `regUsername`, `regPassword`, `regEmail`) VALUES
+(2, 'asdf', '$2y$12$7n4O/l.NniPebCOJZQEmX.hE9ElKe7TNOQUJfxGyBChFrgJh6/t4i', 'asd@gmail.com'),
+(3, 'abcd', '$2y$12$BtHhG2q3pqZa/mHk3pdTxOkU/j/HdSvWlrfBJeyGlDjoEM04UtEzm', 'sample@gmail.com');
+
 -- --------------------------------------------------------
 
 --
 -- Table structure for table `appointment`
 --
 
-DROP TABLE IF EXISTS `appointment`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `appointment` (
-  `appointmentId` int(11) NOT NULL AUTO_INCREMENT,
   `appointmentId` int(11) NOT NULL,
   `accountId` int(11) DEFAULT NULL,
   `doctorId` int(11) NOT NULL,
   `service` varchar(50) NOT NULL,
-@ -64,33 +56,24 @@ CREATE TABLE `appointment` (
+  `consultType` varchar(20) NOT NULL,
+  `patientType` varchar(20) NOT NULL,
+  `firstName` varchar(50) NOT NULL,
+  `lastName` varchar(50) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `mobile` varchar(20) NOT NULL,
+  `apptDate` date NOT NULL,
   `apptTime` time NOT NULL,
   `reason` varchar(300) DEFAULT NULL,
   `status` varchar(20) NOT NULL DEFAULT 'Pending',
-  `createdAt` timestamp NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`appointmentId`),
-  UNIQUE KEY `noDoubleBooking` (`doctorId`,`apptDate`,`apptTime`),
-  KEY `accountId` (`accountId`),
-  CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`),
-  CONSTRAINT `appointment_ibfk_2` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`)
   `createdAt` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `appointment`
 --
 
-LOCK TABLES `appointment` WRITE;
-/*!40000 ALTER TABLE `appointment` DISABLE KEYS */;
-/*!40000 ALTER TABLE `appointment` ENABLE KEYS */;
-UNLOCK TABLES;
 INSERT INTO `appointment` (`appointmentId`, `accountId`, `doctorId`, `service`, `consultType`, `patientType`, `firstName`, `lastName`, `email`, `mobile`, `apptDate`, `apptTime`, `reason`, `status`, `createdAt`) VALUES
-(1, NULL, 1, 'CT Scan', 'Online', 'New patient', 'Josh', 'Fenol', 'joshnoahfenol@gmail.com', '09052556331', '2026-12-14', '08:00:00', NULL, 'Pending', '2026-12-13 14:19:13');
+(2, 2, 1, 'CT Scan', 'Online', 'New patient', 'Ashley', 'Paredes', 'paredes0909548@gmail.com', '09685006829', '2026-12-15', '10:00:00', NULL, 'Pending', '2026-12-14 11:42:27');
 
 -- --------------------------------------------------------
 
@@ -110,25 +79,15 @@ INSERT INTO `appointment` (`appointmentId`, `accountId`, `doctorId`, `service`, 
 -- Table structure for table `contact`
 --
 
-DROP TABLE IF EXISTS `contact`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `contact` (
-  `contactId` int(11) NOT NULL AUTO_INCREMENT,
   `contactId` int(11) NOT NULL,
   `accountId` int(11) NOT NULL,
   `email` varchar(255) NOT NULL,
   `mobile` varchar(20) NOT NULL,
-@ -98,83 +81,111 @@ CREATE TABLE `contact` (
+  `street` varchar(150) NOT NULL,
   `barangay` varchar(100) NOT NULL,
   `city` varchar(100) NOT NULL,
   `province` varchar(100) NOT NULL,
-  `zip` varchar(10) NOT NULL,
-  PRIMARY KEY (`contactId`),
-  UNIQUE KEY `accountId` (`accountId`),
-  CONSTRAINT `contact_ibfk_1` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
   `zip` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -136,13 +95,9 @@ CREATE TABLE `contact` (
 -- Dumping data for table `contact`
 --
 
-LOCK TABLES `contact` WRITE;
-/*!40000 ALTER TABLE `contact` DISABLE KEYS */;
-INSERT INTO `contact` VALUES (1,1,'paredes0909548@gmail.com','09685006829','NA','Pascam II','485','Region IV-A','4107'),(2,2,'asd@gmail.com','09685006829','NA','asd','485','Region IV-A','4107');
-/*!40000 ALTER TABLE `contact` ENABLE KEYS */;
-UNLOCK TABLES;
 INSERT INTO `contact` (`contactId`, `accountId`, `email`, `mobile`, `street`, `barangay`, `city`, `province`, `zip`) VALUES
-(1, 1, 'joshnoahfenol@gmail.com', '09052556331', '007 Alas-as St.', '', 'ALFONSO', 'Cavite', '4123');
+(2, 2, 'asd@gmail.com', '09685006829', 'NA', 'asd', '485', 'Region IV-A', '1234'),
+(3, 3, 'sample@gmail.com', '09123456789', 'abcd', 'abcd', 'abcd', 'abcd', '1234');
 
 -- --------------------------------------------------------
 
@@ -150,28 +105,17 @@ INSERT INTO `contact` (`contactId`, `accountId`, `email`, `mobile`, `street`, `b
 -- Table structure for table `doctor`
 --
 
-DROP TABLE IF EXISTS `doctor`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `doctor` (
-  `doctorId` int(11) NOT NULL AUTO_INCREMENT,
   `doctorId` int(11) NOT NULL,
   `fullName` varchar(100) NOT NULL,
   `roleTitle` varchar(100) NOT NULL,
-  `services` varchar(200) NOT NULL,
-  PRIMARY KEY (`doctorId`)
   `services` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `doctor`
 --
 
-LOCK TABLES `doctor` WRITE;
-/*!40000 ALTER TABLE `doctor` DISABLE KEYS */;
-/*!40000 ALTER TABLE `doctor` ENABLE KEYS */;
-UNLOCK TABLES;
 INSERT INTO `doctor` (`doctorId`, `fullName`, `roleTitle`, `services`) VALUES
 (1, 'Dr. Sample One, MD', 'Radiologist', 'CT Scan,X-ray'),
 (2, 'Dr. Sample Two, MD', 'Radiologist', 'CT Scan,X-ray'),
@@ -188,29 +132,16 @@ INSERT INTO `doctor` (`doctorId`, `fullName`, `roleTitle`, `services`) VALUES
 -- Table structure for table `doctoravailability`
 --
 
-DROP TABLE IF EXISTS `doctoravailability`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `doctoravailability` (
-  `availabilityId` int(11) NOT NULL AUTO_INCREMENT,
   `availabilityId` int(11) NOT NULL,
   `doctorId` int(11) NOT NULL,
-  `dayOfWeek` tinyint(4) NOT NULL,
-  PRIMARY KEY (`availabilityId`),
-  KEY `doctorId` (`doctorId`),
-  CONSTRAINT `doctoravailability_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`)
   `dayOfWeek` tinyint(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `doctoravailability`
 --
 
-LOCK TABLES `doctoravailability` WRITE;
-/*!40000 ALTER TABLE `doctoravailability` DISABLE KEYS */;
-/*!40000 ALTER TABLE `doctoravailability` ENABLE KEYS */;
-UNLOCK TABLES;
 INSERT INTO `doctoravailability` (`availabilityId`, `doctorId`, `dayOfWeek`) VALUES
 (1, 1, 1),
 (2, 1, 2),
@@ -261,25 +192,21 @@ INSERT INTO `doctoravailability` (`availabilityId`, `doctorId`, `dayOfWeek`) VAL
 -- Table structure for table `patientinfo`
 --
 
-DROP TABLE IF EXISTS `patientinfo`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `patientinfo` (
-  `patientInfoId` int(11) NOT NULL AUTO_INCREMENT,
   `patientInfoId` int(11) NOT NULL,
   `accountId` int(11) NOT NULL,
   `firstName` varchar(50) NOT NULL,
   `middleName` varchar(50) DEFAULT NULL,
-@ -188,30 +199,132 @@ CREATE TABLE `patientinfo` (
+  `lastName` varchar(50) NOT NULL,
+  `suffix` varchar(10) DEFAULT NULL,
+  `birthDate` date NOT NULL,
+  `sex` varchar(20) NOT NULL,
+  `civilStatus` varchar(20) NOT NULL,
+  `nationality` varchar(50) NOT NULL,
+  `idType` varchar(50) NOT NULL,
   `idNumber` varchar(50) NOT NULL,
   `emergencyName` varchar(100) NOT NULL,
   `emergencyRelation` varchar(50) DEFAULT NULL,
-  `emergencyMobile` varchar(20) NOT NULL,
-  PRIMARY KEY (`patientInfoId`),
-  UNIQUE KEY `accountId` (`accountId`),
-  CONSTRAINT `patientinfo_ibfk_1` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
   `emergencyMobile` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -287,14 +214,9 @@ CREATE TABLE `patientinfo` (
 -- Dumping data for table `patientinfo`
 --
 
-LOCK TABLES `patientinfo` WRITE;
-/*!40000 ALTER TABLE `patientinfo` DISABLE KEYS */;
-INSERT INTO `patientinfo` VALUES (1,1,'Ashley','Doncillo','Paredes','','2026-12-04','Male','','Filipino','UMID','1234','Ashley Doncillo Paredes','','09685006829'),(2,2,'Ashley','Doncillo','Paredes','','2026-12-02','Female','Single','Filipino','UMID','1234','Ashley Doncillo Paredes','','09685006829');
-/*!40000 ALTER TABLE `patientinfo` ENABLE KEYS */;
-UNLOCK TABLES;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 INSERT INTO `patientinfo` (`patientInfoId`, `accountId`, `firstName`, `middleName`, `lastName`, `suffix`, `birthDate`, `sex`, `civilStatus`, `nationality`, `idType`, `idNumber`, `emergencyName`, `emergencyRelation`, `emergencyMobile`) VALUES
-(1, 1, 'Josh', '', 'Fenol', '', '0000-00-00', '', '', 'Filipino', '', '', '', '', '');
+(2, 2, 'Ashley', 'Doncillo', 'Paredes', '', '0000-00-00', '', '', 'Filipino', '', '1234', 'Ashley Doncillo Paredes', 'akoito', '09685006829'),
+(3, 3, 'abc', '', 'abc', '', '2026-12-01', 'Male', '', 'Filipino', 'PhilSys National ID', '12341134123412341', '09123456789', '', '09123456789');
 
 --
 -- Indexes for dumped tables
@@ -350,19 +272,19 @@ ALTER TABLE `patientinfo`
 -- AUTO_INCREMENT for table `account`
 --
 ALTER TABLE `account`
-  MODIFY `accountId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `accountId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `appointment`
 --
 ALTER TABLE `appointment`
-  MODIFY `appointmentId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `appointmentId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `contact`
 --
 ALTER TABLE `contact`
-  MODIFY `contactId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `contactId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `doctor`
@@ -380,7 +302,7 @@ ALTER TABLE `doctoravailability`
 -- AUTO_INCREMENT for table `patientinfo`
 --
 ALTER TABLE `patientinfo`
-  MODIFY `patientInfoId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `patientInfoId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables
@@ -392,32 +314,8 @@ ALTER TABLE `patientinfo`
 ALTER TABLE `appointment`
   ADD CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`),
   ADD CONSTRAINT `appointment_ibfk_2` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`);
-
---
--- Constraints for table `contact`
---
-ALTER TABLE `contact`
-  ADD CONSTRAINT `contact_ibfk_1` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`);
-
---
--- Constraints for table `doctoravailability`
---
-ALTER TABLE `doctoravailability`
-  ADD CONSTRAINT `doctoravailability_ibfk_1` FOREIGN KEY (`doctorId`) REFERENCES `doctor` (`doctorId`);
-
---
--- Constraints for table `patientinfo`
---
-ALTER TABLE `patientinfo`
-  ADD CONSTRAINT `patientinfo_ibfk_1` FOREIGN KEY (`accountId`) REFERENCES `account` (`accountId`);
 COMMIT;
 
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-12-14 18:24:52
