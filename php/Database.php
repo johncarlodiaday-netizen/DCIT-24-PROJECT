@@ -1,9 +1,9 @@
 <?php
 class Database {
-    private string $host = 'https://infinityfree.com';
-    private string $dbName = 'if0_43611584_clinicdb';
-    private string $username = 'if0_43611584';
-    private string $password = 'Oap0ONkBPj38b';
+    private string $host = 'localhost';
+    private string $dbName = 'clinicdb';
+    private string $username = 'root';
+    private string $password = '';
     private ?PDO $conn = null;
     
 
