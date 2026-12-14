@@ -27,14 +27,14 @@ if ($service === "" || !$d || $d->format("Y-m-d") !== $date) {
 
 // Kunin kung anong date yung napasa date variable then format as integer para maread ng sql query
 $dayOfWeek = (int) $d->format("N");
-
 // Standard connection para mastart mga query sa database
+try{
 $conn = (new Database())->getConnection();
 
 // SQL query para kunin yung mga doctors na available sa specific na araw at may specific na service
 $sql = "SELECT d.doctorId, d.fullName, d.roleTitle
         FROM doctor d
-        JOIN doctorAvailability a ON a.doctorId = d.doctorId
+        JOIN doctoravailability a ON a.doctorId = d.doctorId
         WHERE a.dayOfWeek = :day
           AND FIND_IN_SET(:service, d.services) > 0
         ORDER BY d.fullName";
@@ -68,8 +68,10 @@ foreach ($doctors as $doctor) {
         "freeSlots" => $freeSlots,
     ];
 }
-
 echo json_encode(["doctors" => $result]);          
+}catch(PDOException $e){
+ echo json_encode($e->getMessage());
+}
 ?>
 
 
