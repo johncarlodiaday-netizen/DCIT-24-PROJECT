@@ -61,6 +61,7 @@ function logoutUser(): Response {
     return new Response("Logged out successfully", "Success", false);
 }
 
+
 }
 
 ?>

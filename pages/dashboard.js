@@ -5,6 +5,7 @@
 //      Row cells in order: Patient, Service, Type, Doctor, Date, Status, Actions.
 //      The Date cell can be plain text ("Dec 7, 2026") or the <tr> can have data-date="2026-12-07".
 import { mountLayout } from "../shared/layout.js";
+import dashboardFetcher from "./dashboardFetcherAndPhp/dashboardFetcher.js";
 
 mountLayout("dashboard");
 
@@ -15,8 +16,6 @@ const daysFromToday = (n) => {
   return day.toLocaleDateString("en-CA");
 };
 
-const appointments = [
-]; // dito mo store man
 
 const tableBody = document.querySelector(".table tbody");
 const toolbar = document.querySelector(".toolbar");
@@ -57,19 +56,36 @@ function makeStatusBadge(status) {
 
 // Rows from the `appointments` list above.
 function buildRowFromData(item) {
+  const patient = `${item.firstName || ""} ${item.lastName || ""}`.trim();
+  const type = item.consultType || item.patientType || "";
+  const doctor = item.doctorName || `Doctor #${item.doctorId || ""}`;
+  const date = item.apptDate || "";
+  const status = item.status || "Pending";
+
   const row = document.createElement("tr");
-  row.dataset.date = item.date;
+  row.dataset.date = date;
   row.append(
-    makeCell(item.patient),
-    makeCell(item.service),
-    makeCell(item.type),
-    makeCell(item.doctor),
-    makeCell(formatDate(item.date)),
-    makeCell(makeStatusBadge(item.status)),
-    makeCell("")
+    makeCell(patient),                 // 1. Patient
+    makeCell(item.service || ""),      // 2. Service
+    makeCell(type),                    // 3. Type
+    makeCell(doctor),                  // 4. Doctor
+    makeCell(formatDate(date)),        // 5. Date
+    makeCell(makeStatusBadge(status)), // 6. Status
+    makeCell("")                       // 7. Actions
   );
-  return { el: row, ...item };
+
+  return {
+    ...item,
+    el: row,
+    patient,
+    service: item.service || "",
+    type,
+    doctor,
+    date,
+    status,
+  };
 }
+
 
 // Rows that PHP (or the HTML) already put in the table.
 function readRowFromPage(row) {
@@ -85,7 +101,8 @@ function readRowFromPage(row) {
   };
 }
 
-function startDashboard() {
+async function startDashboard() {
+  const appointments= (await dashboardFetcher.userDashboard())||[]; // dito mo store man
   const emptyMessage = tableBody.querySelector(".tableEmpty")?.textContent.trim() || "Not filled out yet";
   const pageRows = [...tableBody.querySelectorAll("tr")].filter((r) => !r.querySelector(".tableEmpty"));
   const rows = pageRows.length ? pageRows.map(readRowFromPage) : appointments.map(buildRowFromData);

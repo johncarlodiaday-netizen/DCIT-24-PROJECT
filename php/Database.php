@@ -125,10 +125,25 @@ $pstmtPatientInfo->execute([
 
 }
 
-public function getAppointment(){
-    // gawa ka function na nag geget dun sa appointment using start_session(); 
-    //tapos $_SESSION['accountId'] tapos select everything use fetchAll() sa php;
-}
+public function getAppointmentInfo(){
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    try{
+    $conn = $this->getConnection();
+    $sql = "SELECT * FROM appointment where accountId = :accountId";
+    $pstmt = $conn->prepare($sql);
+    $pstmt->execute([
+    'accountId'=> $_SESSION['accountId']
+    ]);
+    $appoinments = $pstmt->fetchAll(PDO::FETCH_ASSOC);
+    return $appoinments;
+    }catch(PDOException $e){
+        http_response_code(500);
+        echo json_encode(['status' => 'error', 'message' => 'Database error']);
+    }
+
+    }
 
 }
 

@@ -135,7 +135,7 @@ serviceSelect.addEventListener("change", loadAvailability);   // service changed
 dateInput.addEventListener("change", loadAvailability);       // date changed -> reload
 doctorSelect.addEventListener("change", refreshTimes);        // doctor changed -> new times
 
-// Send the booking to PHP-------------------------------
+// APPOINTMENT SUBMIT BTN nandito yung logic using local storage na kung hindi logged in hindi mag proceed sa pag pa book
 form.addEventListener("submit", async (e) => {
   e.preventDefault();          
   if(localStorage.getItem('status') === '0'){
