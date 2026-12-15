@@ -4,11 +4,11 @@
 // One place for site content.
 //  Add a service here tapos mag appear dito yung mga menu, footer, search, and Home cards.
 export const clinic = {
-  name: "[CLINIC NAME]",
+  name: "CURALINK",
   tagline: "Clinic & Patient Care",
   phone: "(000) 000-0000",
   email: "info@clinicname.example",
-  address: "[Clinic address], Philippines",
+  address: "Indang,Cavite , Philippines",
   hours: "Mon-Sat, 8:00 AM - 6:00 PM",
   openHour: 8,
   closeHour: 18,
