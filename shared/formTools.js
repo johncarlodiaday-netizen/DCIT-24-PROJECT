@@ -98,6 +98,11 @@ export function initLeaveGuard() {
 
 export function initPasswordToggle() {
   document.querySelectorAll('input[type="password"]').forEach((input) => {
+    if (input.dataset.passwordToggleInit === "true") {
+      return;
+    }
+    input.dataset.passwordToggleInit = "true";
+
     const button = Object.assign(document.createElement("button"), {
       type: "button",
       className: "linkBtn passwordToggle",
