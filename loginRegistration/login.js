@@ -12,6 +12,7 @@ const params = new URLSearchParams(location.search);
 const notice = document.querySelector(".noticeError");
 const form = document.getElementById('loginForm');
 const logoutBtn = document.getElementById('logoutBtn');
+const loginWarning = document.getElementById('loginWarning');
 
 
 // eto yung sa pag log in
@@ -30,6 +31,7 @@ if(response.boolean){
 
   }catch(error){
 console.log("backend response",error.message);
+  loginWarning.textContent = error.message;
 }
 
 })

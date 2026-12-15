@@ -10,6 +10,7 @@ loginUiUpdate();
 
 initForm();
 const form = document.getElementById('registrationForm');
+const registrationWarning = document.getElementById('registrationWarning');
 
 // PAG CLINICK YUNG SUBMIT SA REGISTRATION ETO NAG HAHANDLE DON
 form.addEventListener('submit', async(e)=>{
@@ -18,9 +19,15 @@ e.preventDefault();
 try{
 const data = Object.fromEntries(new FormData(form));
 const response = await registrationLoginFetcher.registrationAuthentication(data);
+
+if(response.boolean){
 console.log(data);
 console.log(response);
-form.value = "";
+window.location.replace('login.html');
+}
+else{
+registrationWarning.textContent = response.message;
+}
 }catch(error){
 console.log(error.message);
 }
