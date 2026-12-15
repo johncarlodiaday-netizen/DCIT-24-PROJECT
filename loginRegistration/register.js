@@ -22,9 +22,9 @@ console.log(data);
 console.log(response);
 form.value = "";
 }catch(error){
- console.log(error.message);
-}                                                                
-})                                                              
+console.log(error.message);
+}
+})
 //______________________________________________________________
 
 initForm();
