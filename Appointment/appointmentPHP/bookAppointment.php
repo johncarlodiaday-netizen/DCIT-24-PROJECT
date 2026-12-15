@@ -56,7 +56,7 @@ try {
     
     $sql = "SELECT d.doctorId, d.fullName, d.roleTitle
             FROM doctor d
-            JOIN doctorAvailability a ON a.doctorId = d.doctorId AND a.dayOfWeek = :day
+            JOIN doctoravailability a ON a.doctorId = d.doctorId AND a.dayOfWeek = :day
             WHERE FIND_IN_SET(:service, d.services) > 0
               AND d.doctorId NOT IN (SELECT doctorId FROM appointment WHERE apptDate = :date AND apptTime = :time)";
     $params = ["day" => (int) $d->format("N"), "service" => $service, "date" => $apptDate, "time" => $apptTime];

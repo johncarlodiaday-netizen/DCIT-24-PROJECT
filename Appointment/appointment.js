@@ -83,7 +83,7 @@ async function loadAvailability() {
     doctors = data.doctors || [];
   } catch (error) {
     doctors = [];
-    availabilityBox.textContent = "Could not reach the server. Is XAMPP running?";
+    availabilityBox.textContent = "Could not reach the server.?";
     return;
   }
   refreshDropdowns();
