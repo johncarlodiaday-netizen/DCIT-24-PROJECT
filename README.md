@@ -211,6 +211,5 @@ Forms use `action="#"` until they are connected to the PHP files. Change each fo
 | [Name] | [Role] |
 | [Name] | [Role] |
 | [Name] | [Role] |
-| John Carlo B. Diaday | [Role] |
+| John Carlo B. Diaday | FrontEnd |
 
-**Course:** DCIT 24 — BSIT 2-4
