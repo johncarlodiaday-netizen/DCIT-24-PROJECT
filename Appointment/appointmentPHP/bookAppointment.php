@@ -1,5 +1,8 @@
 <?php
 session_start();
+if (empty($_SESSION['accountId'])) {
+    fail("Please log in first to book an appointment.", 401);
+}
 // Same stuff sa getAvailability.php... ps: header converted to json then slots for the time na available for booking
 header("Content-Type: application/json");
 date_default_timezone_set("Asia/Manila");
@@ -49,11 +52,13 @@ if (!isset($slots[$apptTime])) fail("Please choose a valid time.");
 $d = DateTime::createFromFormat("Y-m-d", $apptDate);
 if (!$d || $d->format("Y-m-d") !== $apptDate || $apptDate <= date("Y-m-d")) fail("Please choose a date from tomorrow onwards.");
 if ($d->format("N") == 7) fail("The clinic is closed on Sundays.");
+if (empty($_SESSION['accountId'])) {
+    fail("Please log in first to book an appointment.", 401);
+}
 
-$conn = (new Database())->getConnection();
 // Checks doctor availability for specific date and time, if not then prompts user na pumili ng ibang doctor
 try {
-    
+    $conn = (new Database())->getConnection();
     $sql = "SELECT d.doctorId, d.fullName, d.roleTitle
             FROM doctor d
             JOIN doctoravailability a ON a.doctorId = d.doctorId AND a.dayOfWeek = :day
@@ -79,6 +84,7 @@ try {
          VALUES
          (:accountId ,:doctorId, :service, :consultType, :patientType, :firstName, :lastName, :email, :mobile, :apptDate, :apptTime, :reason)"
     );
+    
 
     $insert->execute([
         "accountId"   => $_SESSION['accountId'],

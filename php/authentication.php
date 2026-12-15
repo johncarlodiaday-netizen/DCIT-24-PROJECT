@@ -1,6 +1,9 @@
 <?php
-require_once __DIR__ .'/Database.php';
-require_once __DIR__ .'/Response.php';
+require_once __DIR__ . '/Database.php';
+require_once __DIR__ . '/Response.php';
+require_once __DIR__ . '/Account.php';
+require_once __DIR__ . '/Contact.php';
+require_once __DIR__ . '/PatientInfo.php';
 class Authentication{
 
 public function registrationAuthentication(Account $a,Contact $c, PatientInfo $p):Response{

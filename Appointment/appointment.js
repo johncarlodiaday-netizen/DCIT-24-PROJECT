@@ -138,7 +138,7 @@ doctorSelect.addEventListener("change", refreshTimes);        // doctor changed 
 // APPOINTMENT SUBMIT BTN nandito yung logic using local storage na kung hindi logged in hindi mag proceed sa pag pa book
 form.addEventListener("submit", async (e) => {
   e.preventDefault();          
-  if(localStorage.getItem('status') === '0'){
+  if(localStorage.getItem('status') !== '1'){
     messageBox.innerHTML = 'Please <a href="../loginRegistration/login.html"><strong>log in first</strong></a> before booking an appointment.';
     messageBox.hidden = false;
     messageBox.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -148,7 +148,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     const payload = Object.fromEntries(new FormData(form));   // all fields that have a name=""
-    const response = await fetch("AppointmentPHP/bookAppointment.php", {
+    const response = await fetch("appointmentPHP/bookAppointment.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
