@@ -1,3 +1,4 @@
+@ -1,321 +1,7 @@
 -- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
@@ -319,3 +320,10 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+use clinicdb;
+select * from account;
+select * from appointment;
+select * from contact;
+select * from doctor;
+select * from doctoravailability;
+select * from patientinfo;
