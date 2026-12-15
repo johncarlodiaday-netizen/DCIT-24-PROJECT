@@ -1,4 +1,3 @@
-@ -1,321 +1,7 @@
 -- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
@@ -215,9 +214,7 @@ CREATE TABLE `patientinfo` (
 -- Dumping data for table `patientinfo`
 --
 
-INSERT INTO `patientinfo` (`patientInfoId`, `accountId`, `firstName`, `middleName`, `lastName`, `suffix`, `birthDate`, `sex`, `civilStatus`, `nationality`, `idType`, `idNumber`, `emergencyName`, `emergencyRelation`, `emergencyMobile`) VALUES
-(2, 2, 'Ashley', 'Doncillo', 'Paredes', '', '0000-00-00', '', '', 'Filipino', '', '1234', 'Ashley Doncillo Paredes', 'akoito', '09685006829'),
-(3, 3, 'abc', '', 'abc', '', '2026-12-01', 'Male', '', 'Filipino', 'PhilSys National ID', '12341134123412341', '09123456789', '', '09123456789');
+
 
 --
 -- Indexes for dumped tables
