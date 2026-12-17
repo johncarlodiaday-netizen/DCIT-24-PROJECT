@@ -131,7 +131,11 @@ public function getAppointmentInfo(){
     }
     try{
     $conn = $this->getConnection();
-    $sql = "SELECT * FROM appointment where accountId = :accountId";
+    $sql = "SELECT a.*, d.fullName AS doctorName
+            FROM appointment a
+            JOIN doctor d ON d.doctorId = a.doctorId
+            WHERE a.accountId = :accountId
+            ORDER BY a.apptDate, a.apptTime";
     $pstmt = $conn->prepare($sql);
     $pstmt->execute([
     'accountId'=> $_SESSION['accountId']
@@ -144,6 +148,69 @@ public function getAppointmentInfo(){
     }
 
     }
+
+ 
+public function updateAppointmentStatus(int $appointmentId, string $status): Response {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION['accountId'])) {
+        return new Response("Please log in first.", "Failed", false);
+    }
+    if (!in_array($status, ["Confirmed", "Cancelled"], true)) {   
+        return new Response("Invalid status.", "Failed", false);
+    }
+
+    try {
+        $conn = $this->getConnection();
+        
+        $sql = "UPDATE appointment SET status = :status
+                WHERE appointmentId = :appointmentId AND accountId = :accountId AND status <> 'Cancelled'";
+        $pstmt = $conn->prepare($sql);
+        $pstmt->execute([
+            'status'        => $status,
+            'appointmentId' => $appointmentId,
+            'accountId'     => $_SESSION['accountId'],
+        ]);
+
+        if ($pstmt->rowCount() === 0) {   
+            return new Response("Appointment not found or can no longer be changed.", "Failed", false);
+        }
+        return new Response("Appointment updated.", "Success", true);
+    } catch (PDOException $e) {
+        error_log("Error in updateAppointmentStatus: " . $e->getMessage());
+        return new Response("Could not update the appointment.", "Failed", false);
+    }
+}
+
+
+public function deleteAppointment(int $appointmentId): Response {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION['accountId'])) {
+        return new Response("Please log in first.", "Failed", false);
+    }
+
+    try {
+        $conn = $this->getConnection();
+        $sql = "DELETE FROM appointment
+                WHERE appointmentId = :appointmentId AND accountId = :accountId AND status = 'Cancelled'";
+        $pstmt = $conn->prepare($sql);
+        $pstmt->execute([
+            'appointmentId' => $appointmentId,
+            'accountId'     => $_SESSION['accountId'],
+        ]);
+
+        if ($pstmt->rowCount() === 0) {
+            return new Response("Only your own cancelled appointments can be deleted.", "Failed", false);
+        }
+        return new Response("Appointment deleted.", "Success", true);
+        } catch (PDOException $e) {
+        error_log("Error in deleteAppointment: " . $e->getMessage());
+        return new Response("Could not delete the appointment.", "Failed", false);
+        }
+    }   
 
 }
 

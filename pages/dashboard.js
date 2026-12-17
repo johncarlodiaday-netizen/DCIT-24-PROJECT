@@ -54,6 +54,48 @@ function makeStatusBadge(status) {
   return badge;
 }
 
+// Buttons for the Actions column.
+//   Pending   -> Confirm + Cancel      (UPDATE)
+//   Confirmed -> Cancel                (UPDATE)
+//   Cancelled -> Delete                (DELETE)
+function makeActions(item) {
+  const box = document.createElement("div");
+  box.className = "rowActions";
+  const status = item.status || "Pending";
+  const id = item.appointmentId;
+
+  if (status === "Pending") {
+    box.append(makeActionButton("Confirm", "btnSmall", () => dashboardFetcher.updateAppointmentStatus(id, "Confirmed")));
+  }
+  if (status !== "Cancelled") {
+    box.append(makeActionButton("Cancel", "btnSmall btnDanger", () => dashboardFetcher.updateAppointmentStatus(id, "Cancelled"), "Cancel this appointment?"));
+  } else {
+    box.append(makeActionButton("Delete", "btnSmall btnDanger", () => dashboardFetcher.deleteAppointment(id), "Delete this appointment permanently? This cannot be undone."));
+  }
+  return box;
+}
+
+// One button: asks for confirmation (if confirmText is given), runs the action, then reloads the table.
+function makeActionButton(label, className, action, confirmText) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `btn ${className}`;
+  button.textContent = label;
+
+  button.addEventListener("click", async () => {
+    if (confirmText && !window.confirm(confirmText)) return;
+    button.disabled = true;                // stops double clicks
+    try {
+      await action();                      // calls PHP (update or delete)
+      location.reload();                   // simplest way to refresh rows, badges and counts
+    } catch (error) {
+      window.alert(error.message);
+      button.disabled = false;
+    }
+  });
+  return button;
+}
+
 // Rows from the `appointments` list above.
 function buildRowFromData(item) {
   const patient = `${item.firstName || ""} ${item.lastName || ""}`.trim();
@@ -71,7 +113,7 @@ function buildRowFromData(item) {
     makeCell(doctor),                  // 4. Doctor
     makeCell(formatDate(date)),        // 5. Date
     makeCell(makeStatusBadge(status)), // 6. Status
-    makeCell("")                       // 7. Actions
+    makeCell(makeActions(item))        // 7. Actions
   );
 
   return {
